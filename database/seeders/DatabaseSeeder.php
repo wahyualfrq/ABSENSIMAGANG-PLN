@@ -72,15 +72,26 @@ class DatabaseSeeder extends Seeder
             Division::firstOrCreate(['code' => $div['code']], $div);
         }
 
-        // 5. Seed Default Location
-        Location::firstOrCreate(
-            ['name' => 'PT PLN (Persero) UID S2JB'],
+        // 5. Seed Locations
+        $locations = [
             [
+                'name' => 'PT PLN (Persero) UID S2JB',
                 'address' => 'Jl. Kapten A. Rivai No.37, Sungai Pangeran, Kec. Ilir Timur I, Palembang, Sumatera Selatan 30129',
                 'latitude' => -2.97610000,
                 'longitude' => 104.77540000,
                 'radius_meters' => 100,
-            ]
-        );
+            ],
+            [
+                'name' => 'UP3 Palembang',
+                'address' => 'Jl. Eka Bakti No. 2, Palembang, Sumatera Selatan 30129',
+                'latitude' => -2.97720000,
+                'longitude' => 104.77600000,
+                'radius_meters' => 100,
+            ],
+        ];
+
+        foreach ($locations as $loc) {
+            Location::firstOrCreate(['name' => $loc['name']], $loc);
+        }
     }
 }
