@@ -39,13 +39,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
             <!-- Brand Left -->
             <a href="{{ route('attendance.show') }}" class="flex items-center space-x-3 group">
-                <!-- PLN Icon / Logo Box -->
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-9 bg-amber-400 border border-amber-500 rounded flex items-center justify-center shadow-sm relative overflow-hidden group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-6 text-red-600 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M13 2L3 14h7v8l10-12h-7z"/>
-                        </svg>
-                    </div>
+                <!-- PLN Official Logo Image -->
+                <div class="flex items-center space-x-2.5">
+                    <img src="{{ asset('images/logopln.png') }}" alt="Logo PLN" class="h-9 w-auto object-contain rounded group-hover:scale-105 transition-transform">
                     <span class="font-extrabold text-xl tracking-tight text-slate-900">PLN</span>
                 </div>
                 <span class="text-slate-300 font-light text-xl">|</span>
