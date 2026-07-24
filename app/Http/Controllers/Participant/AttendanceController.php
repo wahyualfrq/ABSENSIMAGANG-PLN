@@ -176,16 +176,35 @@ class AttendanceController extends Controller
                 ]);
         }
 
-        $attendances = Attendance::with('participant')
-            ->where('participant_id', $participant->id ?? 0)
-            ->latest('attendance_date')
-            ->paginate(10);
+        $participantId = $participant->id ?? 0;
 
+        // Build filtered attendance query
+        $query = Attendance::with('participant')
+            ->where('participant_id', $participantId);
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('attendance_date', '>=', $request->start_date);
+        }
+        if ($request->filled('end_date')) {
+            $query->whereDate('attendance_date', '<=', $request->end_date);
+        }
+        if ($request->filled('status')) {
+            if ($request->status === 'terlambat') {
+                $query->where('is_late', true);
+            } elseif (in_array($request->status, ['hadir', 'wfh'])) {
+                $query->where('type', $request->status);
+            }
+        }
+
+        $attendances = $query->latest('attendance_date')->paginate(10)->withQueryString();
+
+        // Compute real stats from ALL attendance records (no date filter for summary)
+        $allAttendances = Attendance::where('participant_id', $participantId)->get();
         $stats = [
-            'total_hadir' => 14,
-            'total_wfh' => 5,
-            'total_izin' => 2,
-            'total_terlambat' => 1,
+            'total_hadir'    => $allAttendances->where('type', 'hadir')->count(),
+            'total_wfh'      => $allAttendances->where('type', 'wfh')->count(),
+            'total_izin'     => \App\Models\LeaveRequest::where('participant_id', $participantId)->count(),
+            'total_terlambat' => $allAttendances->where('is_late', true)->count(),
         ];
 
         return view('attendance.history', compact('participant', 'attendances', 'stats'));
