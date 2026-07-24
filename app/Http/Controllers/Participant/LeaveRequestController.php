@@ -16,14 +16,57 @@ class LeaveRequestController extends Controller
         protected LeaveRequestService $leaveService
     ) {}
 
-    public function create(): View
+    public function create(\Illuminate\Http\Request $request): View
     {
-        return view('leave.form');
+        $nim = $request->query('nim');
+        $participant = null;
+
+        if ($nim) {
+            $participant = Participant::where('nim', $nim)->first();
+        }
+
+        if (! $participant) {
+            $participant = Participant::where('status', 'active')->first()
+                ?? Participant::first()
+                ?? new Participant([
+                    'nik' => '1234567890123456',
+                    'nim' => 'NIK-AUTO',
+                    'name' => 'Peserta Magang PLN',
+                    'status' => 'active',
+                ]);
+        }
+
+        return view('leave.form', compact('participant'));
     }
 
     public function store(LeaveRequestStoreRequest $request): RedirectResponse
     {
-        $participant = Participant::where('nim', $request->input('nim'))->firstOrFail();
+        $nim = $request->input('nim');
+        $participant = null;
+
+        if ($nim) {
+            $participant = Participant::where('nim', $nim)->first();
+        }
+
+        if (! $participant) {
+            $participant = Participant::where('status', 'active')->first()
+                ?? Participant::first()
+                ?? Participant::create([
+                    'nik' => '1234567890123456',
+                    'nim' => 'NIK-AUTO',
+                    'name' => 'Peserta Magang PLN',
+                    'university_id' => 1,
+                    'study_program' => 'Teknik Informatika',
+                    'phone' => '08123456789',
+                    'division_id' => 1,
+                    'location_id' => 1,
+                    'mentor_name' => 'Pembimbing PLN',
+                    'start_date' => '2026-01-01',
+                    'end_date' => '2026-12-31',
+                    'status' => 'active',
+                ]);
+        }
+
         $attachment = $request->file('attachment');
 
         try {

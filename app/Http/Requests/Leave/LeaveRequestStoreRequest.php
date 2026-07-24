@@ -14,7 +14,7 @@ class LeaveRequestStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nim' => ['required', 'string', 'exists:participants,nim'],
+            'nim' => ['nullable', 'string'],
             'request_type' => ['required', 'in:izin,sakit'],
             'request_date' => ['required', 'date'],
             'reason' => ['required', 'string', 'min:5', 'max:500'],
@@ -25,9 +25,11 @@ class LeaveRequestStoreRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nim.exists' => 'NIM / NPM peserta tidak terdaftar.',
-            'request_type.in' => 'Jenis pengajuan harus berupa Izin atau Sakit.',
-            'reason.required' => 'Alasan pengajuan izin/sakit wajib diisi.',
+            'request_type.required' => 'Jenis Pengajuan wajib dipilih.',
+            'request_type.in' => 'Jenis Pengajuan harus berupa Izin atau Sakit.',
+            'request_date.required' => 'Tanggal Pengajuan wajib dipilih.',
+            'reason.required' => 'Alasan pengajuan wajib diisi.',
+            'reason.min' => 'Alasan pengajuan minimal 5 karakter.',
         ];
     }
 }

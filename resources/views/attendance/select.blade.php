@@ -121,13 +121,6 @@
 
             </div>
 
-            <!-- Footer Placeholder Link: Riwayat Absensi -->
-            <div class="pt-2 text-left px-1">
-                <a href="{{ route('attendance.show') }}" class="text-xs sm:text-sm font-bold text-slate-900 hover:text-pln-blue underline underline-offset-4 transition cursor-pointer">
-                    Riwayat Absensi
-                </a>
-            </div>
-
         </div>
 
     </div>

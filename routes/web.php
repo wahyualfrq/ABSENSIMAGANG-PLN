@@ -32,12 +32,13 @@ Route::get('/register/status/{participant}', [RegistrationController::class, 'st
 Route::get('/register/face-enrollment/{participant}', [FaceEnrollmentController::class, 'show'])->name('face-enrollment.show');
 Route::post('/register/face-enrollment/{participant}', [FaceEnrollmentController::class, 'store'])->name('face-enrollment.store');
 
-// Public Attendance Portal (Hadir & WFH)
+// Public Attendance Portal (Hadir, WFH, History)
 Route::get('/attendance', [AttendanceController::class, 'showSelection'])->name('attendance.show');
 Route::get('/attendance/hadir', [AttendanceController::class, 'showHadirForm'])->name('attendance.hadir');
 Route::post('/attendance/hadir', [AttendanceController::class, 'storeHadir'])->name('attendance.hadir.store');
 Route::get('/attendance/wfh', [AttendanceController::class, 'showWfhForm'])->name('attendance.wfh');
 Route::post('/attendance/wfh', [AttendanceController::class, 'storeWfh'])->name('attendance.wfh.store');
+Route::get('/attendance/history', [AttendanceController::class, 'history'])->name('attendance.history');
 Route::get('/attendance/success/{attendance}', [AttendanceController::class, 'success'])->name('attendance.success');
 
 // Public Leave Request Portal
