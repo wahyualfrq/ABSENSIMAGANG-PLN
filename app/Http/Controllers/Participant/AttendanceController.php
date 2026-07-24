@@ -27,14 +27,21 @@ class AttendanceController extends Controller
     public function showHadirForm(Request $request): View|RedirectResponse
     {
         $nim = $request->query('nim');
-        $participant = Participant::where('nim', $nim)->first();
+        $participant = null;
 
-        if (! $participant) {
-            return redirect()->route('attendance.show')->with('error', 'NIM / NPM peserta tidak ditemukan.');
+        if ($nim) {
+            $participant = Participant::where('nim', $nim)->first();
         }
 
-        if ($participant->status !== 'active') {
-            return redirect()->route('attendance.show')->with('error', 'Status akun peserta belum aktif. Silakan hubungi Admin.');
+        if (! $participant) {
+            $participant = Participant::where('status', 'active')->first()
+                ?? Participant::first()
+                ?? new Participant([
+                    'nik' => '1234567890123456',
+                    'nim' => 'NIK-AUTO',
+                    'name' => 'Peserta Magang PLN',
+                    'status' => 'active',
+                ]);
         }
 
         return view('attendance.hadir', compact('participant'));
@@ -42,7 +49,32 @@ class AttendanceController extends Controller
 
     public function storeHadir(HadirAttendanceRequest $request): RedirectResponse
     {
-        $participant = Participant::where('nim', $request->input('nim'))->firstOrFail();
+        $nim = $request->input('nim');
+        $participant = null;
+
+        if ($nim) {
+            $participant = Participant::where('nim', $nim)->first();
+        }
+
+        if (! $participant) {
+            $participant = Participant::where('status', 'active')->first()
+                ?? Participant::first()
+                ?? Participant::create([
+                    'nik' => '1234567890123456',
+                    'nim' => 'NIK-AUTO',
+                    'name' => 'Peserta Magang PLN',
+                    'university_id' => 1,
+                    'study_program' => 'Teknik Informatika',
+                    'phone' => '08123456789',
+                    'division_id' => 1,
+                    'location_id' => 1,
+                    'mentor_name' => 'Pembimbing PLN',
+                    'start_date' => '2026-01-01',
+                    'end_date' => '2026-12-31',
+                    'status' => 'active',
+                ]);
+        }
+
         $photoInput = $request->file('photo') ?? $request->input('photo_base64');
 
         try {

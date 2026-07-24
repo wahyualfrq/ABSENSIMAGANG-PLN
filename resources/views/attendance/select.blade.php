@@ -4,7 +4,7 @@
     <div class="w-full max-w-lg mx-auto my-4 sm:my-6 px-2" x-data="attendanceChoice()">
 
         <!-- STEP 1: GUEST LANDING VIEW -->
-        <div x-show="!showChoicePage && !showNimModal"
+        <div x-show="!showChoicePage"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100"
@@ -62,7 +62,7 @@
         </div>
 
         <!-- STEP 2: PILIH JENIS KEHADIRAN (MATCHES UI WIREFRAME 100%) -->
-        <div x-show="showChoicePage && !showNimModal"
+        <div x-show="showChoicePage"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100"
@@ -77,11 +77,11 @@
             <!-- Attendance Options Grid / List -->
             <div class="space-y-4">
                 
-                <!-- Card 1: Hadir -->
+                <!-- Card 1: Hadir (Direct Link to Absensi Hadir Page) -->
                 <x-attendance-option-card
                     title="Hadir"
                     description="Melakukan absensi di kantor menggunakan face recognition dan validasi lokasi"
-                    click="openNimModal('hadir')">
+                    href="{{ route('attendance.hadir') }}">
                     <x-slot name="icon">
                         <!-- Face Recognition Scanner Icon -->
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -96,7 +96,7 @@
                 <x-attendance-option-card
                     title="WFH"
                     description="Melakukan absensi dari rumah menggunakan face recognition dan validasi lokasi"
-                    click="openNimModal('wfh')">
+                    href="{{ route('attendance.wfh') }}">
                     <x-slot name="icon">
                         <!-- Laptop Icon -->
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -130,57 +130,12 @@
 
         </div>
 
-        <!-- STEP 3: NIM INPUT PROMPT MODAL (Opened when Hadir or WFH card is clicked) -->
-        <div x-show="showNimModal"
-             x-transition:enter="transition ease-out duration-300"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100"
-             class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Verifikasi NIM Peserta</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Masukkan NIM / NPM Anda untuk presensi <span class="font-bold uppercase text-pln-blue" x-text="attendanceType"></span></p>
-                </div>
-                <button type="button" @click="showNimModal = false"
-                    aria-label="Kembali ke pilihan jenis kehadiran"
-                    class="text-xs font-semibold text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition cursor-pointer">
-                    &larr; Kembali
-                </button>
-            </div>
-
-            <div class="space-y-5">
-                <div>
-                    <label for="nim_input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">NIM / NPM Peserta Magang *</label>
-                    <input type="text" id="nim_input" x-model="nim" placeholder="Contoh: 09021282126000" autofocus
-                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition">
-                </div>
-
-                <div class="pt-2">
-                    <a :href="attendanceType === 'hadir' ? '{{ route('attendance.hadir') }}?nim=' + nim : '{{ route('attendance.wfh') }}?nim=' + nim"
-                        :class="!nim ? 'pointer-events-none opacity-50' : ''"
-                        class="block w-full text-center py-3.5 px-4 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-900 font-bold rounded-2xl text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 transition-all duration-200 shadow-sm cursor-pointer">
-                        Lanjut ke Presensi &rarr;
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
     </div>
 
     <script>
         function attendanceChoice() {
             return {
                 showChoicePage: {{ request('step') === 'choice' ? 'true' : 'false' }},
-                showNimModal: false,
-                attendanceType: 'hadir',
-                nim: '',
-
-                openNimModal(type) {
-                    this.attendanceType = type;
-                    this.showNimModal = true;
-                }
             }
         }
     </script>
