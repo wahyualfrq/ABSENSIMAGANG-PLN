@@ -36,11 +36,16 @@
                 <!-- 1. NIK -->
                 <div>
                     <label for="nik" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                        NIK <span class="text-slate-400 font-normal">(Opsional)</span>
+                        NIK <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="nik" name="nik" value="{{ old('nik') }}"
-                        inputmode="numeric" pattern="[0-9]*" placeholder="Masukkan 16 digit NIK"
-                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition">
+                    <input type="text" id="nik" name="nik" value="{{ old('nik') }}" required
+                        inputmode="numeric" maxlength="16" minlength="16" pattern="[0-9]{16}" placeholder="Masukkan NIK (16 digit)"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('nik') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
+                    @error('nik')
+                        <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
+                            <span>⚠️ {{ $message }}</span>
+                        </p>
+                    @enderror
                 </div>
 
                 <!-- 2. Nama Lengkap -->

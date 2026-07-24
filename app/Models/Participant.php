@@ -15,6 +15,7 @@ class Participant extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'nik',
         'nim',
         'name',
         'university_id',

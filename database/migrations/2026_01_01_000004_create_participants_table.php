@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('participants', function (Blueprint $table) {
             $table->id();
-            $table->string('nim')->unique();
+            $table->string('nik', 16)->unique();
+            $table->string('nim');
             $table->string('name');
             $table->foreignId('university_id')->constrained('universities')->onDelete('cascade');
             $table->string('study_program');

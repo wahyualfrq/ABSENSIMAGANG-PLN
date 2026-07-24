@@ -14,7 +14,8 @@ class RegisterParticipantRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nim' => ['required', 'string', 'max:50', 'unique:participants,nim'],
+            'nik' => ['required', 'string', 'digits:16', 'unique:participants,nik'],
+            'nim' => ['required', 'string', 'max:50'],
             'name' => ['required', 'string', 'max:255'],
             'university_id' => ['required', 'exists:universities,id'],
             'study_program' => ['required', 'string', 'max:255'],
@@ -30,7 +31,10 @@ class RegisterParticipantRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nim.unique' => 'NIM / NPM sudah terdaftar dalam sistem.',
+            'nik.required' => 'NIK wajib diisi.',
+            'nik.digits' => 'NIK harus berjumlah 16 digit angka.',
+            'nik.unique' => 'NIK sudah terdaftar dalam sistem.',
+            'nim.required' => 'NIM / NPM wajib diisi.',
             'end_date.after_or_equal' => 'Tanggal selesai magang harus sama atau setelah tanggal mulai magang.',
         ];
     }
