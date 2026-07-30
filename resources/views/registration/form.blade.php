@@ -15,22 +15,8 @@
                 <p class="text-xs text-slate-500 mt-1">Lengkapi data diri Anda di bawah ini dengan akurat untuk pendaftaran magang PLN</p>
             </div>
 
-            <!-- Global Error Banner (If Any) -->
-            @if ($errors->any())
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs space-y-1">
-                    <div class="font-bold flex items-center space-x-1">
-                        <span>⚠️ Terjadi kesalahan pengisian data:</span>
-                    </div>
-                    <ul class="list-disc list-inside space-y-0.5 pl-1">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
             <!-- Registration Form -->
-            <form method="POST" action="{{ route('register.store') }}" @submit="isSubmitting = true" class="space-y-4">
+            <form method="POST" action="{{ route('register.store') }}" @submit="handleSubmit($event)" class="space-y-4" novalidate>
                 @csrf
 
                 <!-- 1. NIK -->
@@ -38,14 +24,19 @@
                     <label for="nik" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         NIK <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="nik" name="nik" value="{{ old('nik') }}" required
-                        inputmode="numeric" maxlength="16" minlength="16" pattern="[0-9]{16}" placeholder="Masukkan NIK (16 digit)"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('nik') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('nik')
+                    <input type="text" id="nik" name="nik"
+                        x-model="formData.nik"
+                        @input="touch('nik')"
+                        @blur="touch('nik')"
+                        inputmode="numeric" maxlength="16" placeholder="Masukkan NIK (16 digit)"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getNikError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.nik && formData.nik ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getNikError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getNikError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 2. Nama Lengkap -->
@@ -53,13 +44,19 @@
                     <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Nama Lengkap <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="name" name="name" value="{{ old('name') }}" required placeholder="Masukkan nama lengkap sesuai KTP/KTM"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('name') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('name')
+                    <input type="text" id="name" name="name"
+                        x-model="formData.name"
+                        @input="touch('name')"
+                        @blur="touch('name')"
+                        placeholder="Masukkan nama lengkap sesuai KTP/KTM"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getNameError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.name && formData.name ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getNameError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getNameError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 3. Asal Universitas (Text Input) -->
@@ -67,22 +64,26 @@
                     <label for="university_input" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Asal Universitas <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="university_input" name="university_name_display" value="{{ old('university_name_display') }}" required
+                    <input type="text" id="university_input" name="university_name_display"
+                        x-model="formData.university_name_display"
+                        @input="touch('university_name_display'); syncUniversityId($event.target.value)"
+                        @blur="touch('university_name_display')"
                         placeholder="Masukkan nama Perguruan Tinggi"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('university_id') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror"
-                        @input="syncUniversityId($event.target.value)"
-                        list="university_list">
+                        list="university_list"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getUniversityError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.university_name_display && formData.university_name_display ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
                     <datalist id="university_list">
                         @foreach ($universities as $uni)
                             <option value="{{ $uni->name }}"></option>
                         @endforeach
                     </datalist>
-                    <input type="hidden" name="university_id" id="university_id" x-model="universityId">
-                    @error('university_id')
+                    <input type="hidden" name="university_id" id="university_id" x-model="formData.university_id">
+                    <template x-if="getUniversityError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getUniversityError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 4. NIM / NPM -->
@@ -90,14 +91,19 @@
                     <label for="nim" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         NIM / NPM <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="nim" name="nim" value="{{ old('nim') }}" required
+                    <input type="text" id="nim" name="nim"
+                        x-model="formData.nim"
+                        @input="touch('nim')"
+                        @blur="touch('nim')"
                         inputmode="numeric" placeholder="Masukkan NIM / NPM mahasiswa"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('nim') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('nim')
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getNimError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.nim && formData.nim ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getNimError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getNimError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 5. Program Studi -->
@@ -105,13 +111,19 @@
                     <label for="study_program" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Program Studi <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="study_program" name="study_program" value="{{ old('study_program') }}" required placeholder="Contoh: Teknik Informatika / Elektro"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('study_program') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('study_program')
+                    <input type="text" id="study_program" name="study_program"
+                        x-model="formData.study_program"
+                        @input="touch('study_program')"
+                        @blur="touch('study_program')"
+                        placeholder="Contoh: Teknik Informatika / Elektro"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getStudyProgramError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.study_program && formData.study_program ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getStudyProgramError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getStudyProgramError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 6. No HP -->
@@ -119,14 +131,19 @@
                     <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         No HP <span class="text-rose-500">*</span>
                     </label>
-                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required
-                        inputmode="tel" placeholder="Contoh: 081234567890"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('phone') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('phone')
+                    <input type="tel" id="phone" name="phone"
+                        x-model="formData.phone"
+                        @input="touch('phone')"
+                        @blur="touch('phone')"
+                        inputmode="tel" maxlength="15" placeholder="Contoh: 081234567890"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getPhoneError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.phone && formData.phone ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getPhoneError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getPhoneError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 7. Divisi Penempatan -->
@@ -134,18 +151,23 @@
                     <label for="division_id" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Divisi Penempatan <span class="text-rose-500">*</span>
                     </label>
-                    <select id="division_id" name="division_id" required
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('division_id') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                        <option value="" disabled {{ old('division_id') ? '' : 'selected' }}>Pilih Divisi Penempatan PLN</option>
+                    <select id="division_id" name="division_id"
+                        x-model="formData.division_id"
+                        @change="touch('division_id')"
+                        @blur="touch('division_id')"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getDivisionError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.division_id && formData.division_id ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                        <option value="" disabled>Pilih Divisi Penempatan PLN</option>
                         @foreach ($divisions as $div)
-                            <option value="{{ $div->id }}" {{ old('division_id') == $div->id ? 'selected' : '' }}>{{ $div->name }}</option>
+                            <option value="{{ $div->id }}">{{ $div->name }}</option>
                         @endforeach
                     </select>
-                    @error('division_id')
+                    <template x-if="getDivisionError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getDivisionError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 8. Lokasi Penempatan -->
@@ -153,18 +175,23 @@
                     <label for="location_id" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Lokasi Penempatan <span class="text-rose-500">*</span>
                     </label>
-                    <select id="location_id" name="location_id" required
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('location_id') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                        <option value="" disabled {{ old('location_id') ? '' : 'selected' }}>Pilih Lokasi Kantor Penempatan</option>
+                    <select id="location_id" name="location_id"
+                        x-model="formData.location_id"
+                        @change="touch('location_id')"
+                        @blur="touch('location_id')"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getLocationError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.location_id && formData.location_id ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                        <option value="" disabled>Pilih Lokasi Kantor Penempatan</option>
                         @foreach ($locations as $loc)
-                            <option value="{{ $loc->id }}" {{ old('location_id') == $loc->id ? 'selected' : '' }}>{{ $loc->name }}</option>
+                            <option value="{{ $loc->id }}">{{ $loc->name }}</option>
                         @endforeach
                     </select>
-                    @error('location_id')
+                    <template x-if="getLocationError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getLocationError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 9. Mentor -->
@@ -172,13 +199,19 @@
                     <label for="mentor_name" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Mentor <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" id="mentor_name" name="mentor_name" value="{{ old('mentor_name') }}" required placeholder="Masukkan nama mentor / pembimbing di PLN"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('mentor_name') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('mentor_name')
+                    <input type="text" id="mentor_name" name="mentor_name"
+                        x-model="formData.mentor_name"
+                        @input="touch('mentor_name')"
+                        @blur="touch('mentor_name')"
+                        placeholder="Masukkan nama mentor / pembimbing di PLN"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getMentorError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.mentor_name && formData.mentor_name ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getMentorError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getMentorError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 10. Tanggal mulai -->
@@ -186,13 +219,18 @@
                     <label for="start_date" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Tanggal mulai <span class="text-rose-500">*</span>
                     </label>
-                    <input type="date" id="start_date" name="start_date" value="{{ old('start_date') }}" required
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('start_date') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('start_date')
+                    <input type="date" id="start_date" name="start_date"
+                        x-model="formData.start_date"
+                        @change="touch('start_date')"
+                        @blur="touch('start_date')"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getStartDateError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.start_date && formData.start_date ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getStartDateError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getStartDateError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- 11. Tanggal selesai -->
@@ -200,30 +238,37 @@
                     <label for="end_date" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Tanggal selesai <span class="text-rose-500">*</span>
                     </label>
-                    <input type="date" id="end_date" name="end_date" value="{{ old('end_date') }}" required
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-pln-blue focus:bg-white focus:outline-none transition @error('end_date') border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400 @else border-slate-200 bg-slate-50 @enderror">
-                    @error('end_date')
+                    <input type="date" id="end_date" name="end_date"
+                        x-model="formData.end_date"
+                        @change="touch('end_date')"
+                        @blur="touch('end_date')"
+                        class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:outline-none transition"
+                        :class="getEndDateError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.end_date && formData.end_date ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                    <template x-if="getEndDateError()">
                         <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️ {{ $message }}</span>
+                            <span>⚠️</span>
+                            <span x-text="getEndDateError()"></span>
                         </p>
-                    @enderror
+                    </template>
                 </div>
 
                 <!-- Primary Submit Button ("Berikutnya") -->
                 <div class="pt-4">
-                    <button type="submit" :disabled="isSubmitting"
-                        class="w-full py-3.5 px-6 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-900 font-bold rounded-2xl text-sm sm:text-base flex items-center justify-center space-x-2 border border-slate-300/80 transition-all duration-200 shadow-sm active:scale-98 focus:ring-2 focus:ring-pln-blue focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                    <button type="submit"
+                        :disabled="!isFormValid || isSubmitting"
+                        class="w-full py-3.5 px-6 font-bold rounded-2xl text-sm sm:text-base flex items-center justify-center space-x-2 border transition-all duration-200 shadow-sm focus:ring-2 focus:ring-pln-blue focus:outline-none"
+                        :class="isFormValid && !isSubmitting ? 'bg-slate-900 hover:bg-slate-800 text-white cursor-pointer active:scale-98 border-transparent' : 'bg-slate-200 text-slate-400 border-slate-300/80 cursor-not-allowed opacity-60'">
                         <template x-if="!isSubmitting">
                             <span class="flex items-center space-x-2">
                                 <span>Berikutnya</span>
-                                <svg class="w-4 h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                                 </svg>
                             </span>
                         </template>
                         <template x-if="isSubmitting">
                             <span class="flex items-center space-x-2">
-                                <svg class="animate-spin h-4 w-4 text-slate-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
@@ -241,18 +286,226 @@
         function registrationForm() {
             return {
                 isSubmitting: false,
-                universityId: '{{ old('university_id', $universities->first()?->id ?? 1) }}',
+
+                // Form Fields State (initialized with old values if redirected from backend error)
+                formData: {
+                    nik: @json(old('nik', '')),
+                    name: @json(old('name', '')),
+                    university_name_display: @json(old('university_name_display', '')),
+                    university_id: @json(old('university_id', $universities->first()?->id ?? 1)),
+                    nim: @json(old('nim', '')),
+                    study_program: @json(old('study_program', '')),
+                    phone: @json(old('phone', '')),
+                    division_id: @json(old('division_id', '')),
+                    location_id: @json(old('location_id', '')),
+                    mentor_name: @json(old('mentor_name', '')),
+                    start_date: @json(old('start_date', '')),
+                    end_date: @json(old('end_date', '')),
+                },
+
+                // Track field touched states
+                touched: {
+                    nik: {{ $errors->has('nik') ? 'true' : 'false' }},
+                    name: {{ $errors->has('name') ? 'true' : 'false' }},
+                    university_name_display: {{ $errors->has('university_name_display') || $errors->has('university_id') ? 'true' : 'false' }},
+                    nim: {{ $errors->has('nim') ? 'true' : 'false' }},
+                    study_program: {{ $errors->has('study_program') ? 'true' : 'false' }},
+                    phone: {{ $errors->has('phone') ? 'true' : 'false' }},
+                    division_id: {{ $errors->has('division_id') ? 'true' : 'false' }},
+                    location_id: {{ $errors->has('location_id') ? 'true' : 'false' }},
+                    mentor_name: {{ $errors->has('mentor_name') ? 'true' : 'false' }},
+                    start_date: {{ $errors->has('start_date') ? 'true' : 'false' }},
+                    end_date: {{ $errors->has('end_date') ? 'true' : 'false' }},
+                },
+
+                // Backend server errors if any (passed from Laravel)
+                serverErrors: {
+                    nik: @json($errors->first('nik')),
+                    name: @json($errors->first('name')),
+                    university_name_display: @json($errors->first('university_name_display') ?: $errors->first('university_id')),
+                    nim: @json($errors->first('nim')),
+                    study_program: @json($errors->first('study_program')),
+                    phone: @json($errors->first('phone')),
+                    division_id: @json($errors->first('division_id')),
+                    location_id: @json($errors->first('location_id')),
+                    mentor_name: @json($errors->first('mentor_name')),
+                    start_date: @json($errors->first('start_date')),
+                    end_date: @json($errors->first('end_date')),
+                },
+
                 universitiesMap: {
                     @foreach($universities as $uni)
-                        "{{ addslashes($uni->name) }}": "{{ $uni->id }}",
+                        @json($uni->name): @json($uni->id),
                     @endforeach
                 },
+
                 syncUniversityId(val) {
+                    this.formData.university_name_display = val;
+                    this.clearServerError('university_name_display');
                     if (this.universitiesMap[val]) {
-                        this.universityId = this.universitiesMap[val];
+                        this.formData.university_id = this.universitiesMap[val];
                     } else {
-                        this.universityId = '{{ $universities->first()?->id ?? 1 }}';
+                        this.formData.university_id = @json($universities->first()?->id ?? 1);
                     }
+                },
+
+                touch(field) {
+                    this.touched[field] = true;
+                    this.clearServerError(field);
+                },
+
+                clearServerError(field) {
+                    if (this.serverErrors[field]) {
+                        this.serverErrors[field] = '';
+                    }
+                },
+
+                handleSubmit(event) {
+                    // Touch all fields to reveal any un-entered error
+                    Object.keys(this.touched).forEach(key => this.touched[key] = true);
+
+                    if (!this.isFormValid) {
+                        event.preventDefault();
+                        return false;
+                    }
+                    this.isSubmitting = true;
+                },
+
+                // Real-time Field Validation Rules matching prompt requirements exactly
+                getNikError() {
+                    if (this.serverErrors.nik) return this.serverErrors.nik;
+                    if (!this.touched.nik && !this.formData.nik) return '';
+
+                    const val = (this.formData.nik || '').trim();
+                    if (!val) return 'NIK wajib diisi.';
+                    if (!/^[0-9]+$/.test(val)) return 'NIK hanya boleh berisi angka.';
+                    if (val.length < 16) return 'NIK harus terdiri dari 16 digit.';
+                    if (val.length > 16) return 'NIK hanya boleh terdiri dari 16 digit.';
+                    return '';
+                },
+
+                getNameError() {
+                    if (this.serverErrors.name) return this.serverErrors.name;
+                    if (!this.touched.name && !this.formData.name) return '';
+
+                    const val = (this.formData.name || '').trim();
+                    if (!val) return 'Nama lengkap wajib diisi.';
+                    if (val.length < 3) return 'Nama minimal terdiri dari 3 karakter.';
+                    return '';
+                },
+
+                getUniversityError() {
+                    if (this.serverErrors.university_name_display) return this.serverErrors.university_name_display;
+                    if (!this.touched.university_name_display && !this.formData.university_name_display) return '';
+
+                    const val = (this.formData.university_name_display || '').trim();
+                    if (!val) return 'Asal universitas wajib diisi.';
+                    return '';
+                },
+
+                getNimError() {
+                    if (this.serverErrors.nim) return this.serverErrors.nim;
+                    if (!this.touched.nim && !this.formData.nim) return '';
+
+                    const val = (this.formData.nim || '').trim();
+                    if (!val) return 'NIM/NPM wajib diisi.';
+                    if (!/^[0-9]+$/.test(val)) return 'NIM/NPM hanya boleh berisi angka.';
+                    return '';
+                },
+
+                getStudyProgramError() {
+                    if (this.serverErrors.study_program) return this.serverErrors.study_program;
+                    if (!this.touched.study_program && !this.formData.study_program) return '';
+
+                    const val = (this.formData.study_program || '').trim();
+                    if (!val) return 'Program studi wajib diisi.';
+                    return '';
+                },
+
+                getPhoneError() {
+                    if (this.serverErrors.phone) return this.serverErrors.phone;
+                    if (!this.touched.phone && !this.formData.phone) return '';
+
+                    const val = (this.formData.phone || '').trim();
+                    if (!val) return 'Nomor HP wajib diisi.';
+                    if (!/^[0-9]+$/.test(val)) return 'Nomor HP hanya boleh berisi angka.';
+                    if (val.length < 10 || val.length > 15) return 'Nomor HP harus terdiri dari 10–15 digit.';
+                    return '';
+                },
+
+                getDivisionError() {
+                    if (this.serverErrors.division_id) return this.serverErrors.division_id;
+                    if (!this.touched.division_id && !this.formData.division_id) return '';
+
+                    if (!this.formData.division_id) return 'Divisi penempatan wajib dipilih.';
+                    return '';
+                },
+
+                getLocationError() {
+                    if (this.serverErrors.location_id) return this.serverErrors.location_id;
+                    if (!this.touched.location_id && !this.formData.location_id) return '';
+
+                    if (!this.formData.location_id) return 'Lokasi penempatan wajib dipilih.';
+                    return '';
+                },
+
+                getMentorError() {
+                    if (this.serverErrors.mentor_name) return this.serverErrors.mentor_name;
+                    if (!this.touched.mentor_name && !this.formData.mentor_name) return '';
+
+                    const val = (this.formData.mentor_name || '').trim();
+                    if (!val) return 'Nama mentor wajib diisi.';
+                    return '';
+                },
+
+                getStartDateError() {
+                    if (this.serverErrors.start_date) return this.serverErrors.start_date;
+                    if (!this.touched.start_date && !this.formData.start_date) return '';
+
+                    if (!this.formData.start_date) return 'Tanggal mulai wajib dipilih.';
+                    return '';
+                },
+
+                getEndDateError() {
+                    if (this.serverErrors.end_date) return this.serverErrors.end_date;
+                    if (!this.touched.end_date && !this.formData.end_date) return '';
+
+                    if (!this.formData.end_date) return 'Tanggal selesai wajib dipilih.';
+                    if (this.formData.start_date && this.formData.end_date < this.formData.start_date) {
+                        return 'Tanggal selesai harus setelah tanggal mulai.';
+                    }
+                    return '';
+                },
+
+                // Computed Property: Complete form validity check
+                get isFormValid() {
+                    const nik = (this.formData.nik || '').trim();
+                    const name = (this.formData.name || '').trim();
+                    const uni = (this.formData.university_name_display || '').trim();
+                    const nim = (this.formData.nim || '').trim();
+                    const study = (this.formData.study_program || '').trim();
+                    const phone = (this.formData.phone || '').trim();
+                    const div = this.formData.division_id;
+                    const loc = this.formData.location_id;
+                    const mentor = (this.formData.mentor_name || '').trim();
+                    const startDate = this.formData.start_date;
+                    const endDate = this.formData.end_date;
+
+                    const nikValid = /^[0-9]{16}$/.test(nik);
+                    const nameValid = name.length >= 3;
+                    const uniValid = uni.length > 0;
+                    const nimValid = nim.length > 0 && /^[0-9]+$/.test(nim);
+                    const studyValid = study.length > 0;
+                    const phoneValid = /^[0-9]{10,15}$/.test(phone);
+                    const divValid = !!div;
+                    const locValid = !!loc;
+                    const mentorValid = mentor.length > 0;
+                    const startDateValid = !!startDate;
+                    const endDateValid = !!endDate && (endDate >= startDate);
+
+                    return nikValid && nameValid && uniValid && nimValid && studyValid &&
+                           phoneValid && divValid && locValid && mentorValid &&
+                           startDateValid && endDateValid;
                 }
             }
         }
