@@ -32,102 +32,80 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-pln-blue selection:text-white" x-data="{ mobileMenuOpen: false }">
+<body class="bg-[#EAEBED] text-slate-800 font-sans min-h-screen antialiased selection:bg-pln-blue selection:text-white"
+    x-data="{ sidebarOpen: false }">
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200/80 backdrop-blur-md sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Brand & Logo -->
-                <div class="flex items-center space-x-3">
-                    <a href="{{ route('dashboard') }}" class="flex items-center space-x-3 group">
-                        <!-- PLN Official Logo Image -->
-                        <div class="flex items-center space-x-2.5">
-                            <img src="{{ asset('images/logopln.png') }}" alt="Logo PLN" class="h-9 w-auto object-contain rounded group-hover:scale-105 transition-transform">
-                            <span class="font-extrabold text-xl tracking-tight text-slate-900">PLN</span>
-                        </div>
-                        <span class="text-slate-300 font-light text-xl">|</span>
-                        <span class="font-bold text-lg tracking-wider text-slate-800">SIMAGANG</span>
-                    </a>
-                </div>
+    <div class="min-h-screen flex">
+        <!-- Desktop Fixed Sidebar (Matching Wireframe - NO Old Top Navigation Bar) -->
+        <div class="hidden lg:block fixed inset-y-0 left-0 z-30">
+            <x-admin-sidebar />
+        </div>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-1">
-                    <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('dashboard') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Dashboard
-                    </a>
-                    <a href="{{ route('participants.index') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('participants.*') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Peserta Magang
-                    </a>
-                    <a href="{{ route('attendances.index') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('attendances.*') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Data Absensi
-                    </a>
-                    <a href="{{ route('leave-requests.index') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('leave-requests.*') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Izin / Sakit
-                    </a>
+        <!-- Mobile Off-Canvas Drawer Backdrop & Sidebar -->
+        <div x-show="sidebarOpen"
+             x-transition:enter="transition-opacity ease-linear duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-linear duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 lg:hidden"
+             style="display: none;"
+             @click="sidebarOpen = false">
 
-                    @if(auth()->user()?->isAdmin())
-                        <a href="{{ route('master.index') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('master.*') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                            Master Data
-                        </a>
-                    @endif
+            <div x-show="sidebarOpen"
+                 x-transition:enter="transition ease-in-out duration-300 transform"
+                 x-transition:enter-start="-translate-x-full"
+                 x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition ease-in-out duration-300 transform"
+                 x-transition:leave-start="translate-x-0"
+                 x-transition:leave-end="-translate-x-full"
+                 class="relative max-w-xs w-full bg-white h-full shadow-2xl flex flex-col"
+                 @click.stop>
 
-                    <a href="{{ route('reports.index') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition {{ request()->routeIs('reports.*') ? 'bg-sky-50 text-pln-blue font-bold border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Laporan PDF
-                    </a>
-                </nav>
+                <!-- Close Drawer Button (X) -->
+                <button type="button" @click="sidebarOpen = false" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
 
-                <!-- User Profile & Logout -->
-                <div class="hidden md:flex items-center space-x-3">
-                    <div class="text-right">
-                        <span class="block text-xs font-bold text-slate-900 leading-tight">{{ auth()->user()->name ?? 'User' }}</span>
-                        <span class="block text-[10px] text-pln-blue uppercase font-bold tracking-wider">{{ auth()->user()->role ?? 'User' }}</span>
-                    </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" title="Keluar" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 transition cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                <x-admin-sidebar />
+            </div>
+        </div>
+
+        <!-- Main Workspace Area (Topbar + Dashboard Content) -->
+        <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+            <!-- Topbar Header Component -->
+            <x-admin-topbar />
+
+            <!-- Main Content Container -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+                @if (session('success'))
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
-                        </button>
-                    </form>
-                </div>
-            </div>
+                            <span class="font-medium">{{ session('success') }}</span>
+                        </div>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-medium">{{ session('error') }}</span>
+                        </div>
+                    </div>
+                @endif
+
+                {{ $slot }}
+            </main>
         </div>
-    </header>
-
-    <!-- Main Container -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        @if (session('success'))
-            <div class="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span class="font-medium">{{ session('success') }}</span>
-                </div>
-            </div>
-        @endif
-
-        @if (session('error'))
-            <div class="mb-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                    <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <span class="font-medium">{{ session('error') }}</span>
-                </div>
-            </div>
-        @endif
-
-        {{ $slot }}
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs text-slate-500 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-1">
-            <span>&copy; Copyright PLN 2026 | Semua hak dilindungi</span>
-        </div>
-    </footer>
+    </div>
 </body>
 </html>
