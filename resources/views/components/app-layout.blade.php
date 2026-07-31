@@ -1,3 +1,4 @@
+@props(['title' => null, 'hideTopbar' => false])
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -36,7 +37,7 @@
     x-data="{ sidebarOpen: false }">
 
     <div class="min-h-screen flex">
-        <!-- Desktop Fixed Sidebar (Matching Wireframe - NO Old Top Navigation Bar) -->
+        <!-- Desktop Fixed Sidebar (Matching Wireframe) -->
         <div class="hidden lg:block fixed inset-y-0 left-0 z-30">
             <x-admin-sidebar />
         </div>
@@ -74,10 +75,12 @@
             </div>
         </div>
 
-        <!-- Main Workspace Area (Topbar + Dashboard Content) -->
+        <!-- Main Workspace Area -->
         <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
-            <!-- Topbar Header Component -->
-            <x-admin-topbar />
+            <!-- Topbar Header Component (Rendered unless hideTopbar is true) -->
+            @unless($hideTopbar)
+                <x-admin-topbar />
+            @endunless
 
             <!-- Main Content Container -->
             <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
