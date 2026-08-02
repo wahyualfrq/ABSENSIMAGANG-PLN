@@ -18,6 +18,7 @@ class Participant extends Model
         'nik',
         'nim',
         'name',
+        'gender',
         'university_id',
         'study_program',
         'phone',
@@ -96,5 +97,53 @@ class Participant extends Model
     public function scopeFinished(Builder $query): Builder
     {
         return $query->where('status', 'finished');
+    }
+
+    // Accessors for Dynamic Progress & Status
+    public function getProgressAttribute(): int
+    {
+        if (!$this->start_date || !$this->end_date) {
+            return 0;
+        }
+
+        $start = \Carbon\Carbon::parse($this->start_date)->startOfDay();
+        $end = \Carbon\Carbon::parse($this->end_date)->startOfDay();
+        $today = \Carbon\Carbon::now()->startOfDay();
+
+        if ($today->lt($start)) {
+            return 0;
+        }
+
+        if ($today->gte($end)) {
+            return 100;
+        }
+
+        $totalDays = max(1, $start->diffInDays($end));
+        $passedDays = max(0, $start->diffInDays($today));
+
+        return min(100, max(0, (int) round(($passedDays / $totalDays) * 100)));
+    }
+
+    public function getComputedStatusAttribute(): string
+    {
+        if ($this->status === 'rejected') {
+            return 'rejected';
+        }
+        if ($this->status === 'pending') {
+            return 'pending';
+        }
+
+        return $this->progress >= 100 ? 'finished' : 'active';
+    }
+
+    public function getComputedStatusLabelAttribute(): string
+    {
+        return match ($this->computed_status) {
+            'finished' => 'Selesai',
+            'active' => 'Aktif',
+            'pending' => 'Pending',
+            'rejected' => 'Ditolak',
+            default => 'Aktif',
+        };
     }
 }

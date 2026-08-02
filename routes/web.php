@@ -95,5 +95,7 @@ Route::middleware('auth')->group(function () {
 
     // Alias routes
     Route::get('/participants', [AdminVerificationController::class, 'index'])->name('participants.index');
+    Route::put('/participants/{participant}', [AdminVerificationController::class, 'update'])->name('participants.update');
+    Route::delete('/participants/{participant}', [AdminVerificationController::class, 'destroy'])->name('participants.destroy');
     Route::get('/attendances', [AdminVerificationController::class, 'index'])->name('attendances.index');
 });

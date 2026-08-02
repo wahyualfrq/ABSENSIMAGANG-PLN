@@ -21,6 +21,9 @@ class RegistrationService
     public function registerParticipant(array $data): Participant
     {
         $data['status'] = 'pending';
+        if (empty($data['nim'])) {
+            $data['nim'] = '-';
+        }
         return Participant::create($data);
     }
 }

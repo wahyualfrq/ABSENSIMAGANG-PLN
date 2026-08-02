@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('nik', 16)->unique();
             $table->string('nim');
             $table->string('name');
+            $table->string('gender')->nullable();
             $table->foreignId('university_id')->constrained('universities')->onDelete('cascade');
             $table->string('study_program');
             $table->string('phone');

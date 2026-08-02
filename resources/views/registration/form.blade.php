@@ -59,6 +59,36 @@
                     </template>
                 </div>
 
+                <!-- 2.5. Jenis Kelamin (Dropdown Select) -->
+                <div>
+                    <label for="gender" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Jenis Kelamin <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <select id="gender" name="gender"
+                            x-model="formData.gender"
+                            @change="touch('gender')"
+                            @blur="touch('gender')"
+                            class="w-full px-4 py-3 border rounded-xl text-slate-900 text-sm focus:ring-2 focus:outline-none transition appearance-none bg-white pr-10 cursor-pointer"
+                            :class="getGenderError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.gender && formData.gender ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
+                            <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <template x-if="getGenderError()">
+                        <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
+                            <span>⚠️</span>
+                            <span x-text="getGenderError()"></span>
+                        </p>
+                    </template>
+                </div>
+
                 <!-- 3. Asal Universitas (Text Input) -->
                 <div>
                     <label for="university_input" class="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -86,25 +116,6 @@
                     </template>
                 </div>
 
-                <!-- 4. NIM / NPM -->
-                <div>
-                    <label for="nim" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                        NIM / NPM <span class="text-rose-500">*</span>
-                    </label>
-                    <input type="text" id="nim" name="nim"
-                        x-model="formData.nim"
-                        @input="touch('nim')"
-                        @blur="touch('nim')"
-                        inputmode="numeric" placeholder="Masukkan NIM / NPM mahasiswa"
-                        class="w-full px-4 py-3 border rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:ring-2 focus:outline-none transition"
-                        :class="getNimError() ? 'border-rose-400 bg-rose-50/50 text-rose-900 focus:ring-rose-400' : (touched.nim && formData.nim ? 'border-emerald-500 bg-white focus:ring-emerald-400' : 'border-slate-200 bg-slate-50 focus:ring-pln-blue')">
-                    <template x-if="getNimError()">
-                        <p class="text-xs text-rose-500 font-medium mt-1.5 flex items-center space-x-1">
-                            <span>⚠️</span>
-                            <span x-text="getNimError()"></span>
-                        </p>
-                    </template>
-                </div>
 
                 <!-- 5. Program Studi -->
                 <div>
@@ -291,9 +302,9 @@
                 formData: {
                     nik: @json(old('nik', '')),
                     name: @json(old('name', '')),
+                    gender: @json(old('gender', '')),
                     university_name_display: @json(old('university_name_display', '')),
                     university_id: @json(old('university_id', $universities->first()?->id ?? 1)),
-                    nim: @json(old('nim', '')),
                     study_program: @json(old('study_program', '')),
                     phone: @json(old('phone', '')),
                     division_id: @json(old('division_id', '')),
@@ -307,8 +318,8 @@
                 touched: {
                     nik: {{ $errors->has('nik') ? 'true' : 'false' }},
                     name: {{ $errors->has('name') ? 'true' : 'false' }},
+                    gender: {{ $errors->has('gender') ? 'true' : 'false' }},
                     university_name_display: {{ $errors->has('university_name_display') || $errors->has('university_id') ? 'true' : 'false' }},
-                    nim: {{ $errors->has('nim') ? 'true' : 'false' }},
                     study_program: {{ $errors->has('study_program') ? 'true' : 'false' }},
                     phone: {{ $errors->has('phone') ? 'true' : 'false' }},
                     division_id: {{ $errors->has('division_id') ? 'true' : 'false' }},
@@ -322,8 +333,8 @@
                 serverErrors: {
                     nik: @json($errors->first('nik')),
                     name: @json($errors->first('name')),
+                    gender: @json($errors->first('gender')),
                     university_name_display: @json($errors->first('university_name_display') ?: $errors->first('university_id')),
-                    nim: @json($errors->first('nim')),
                     study_program: @json($errors->first('study_program')),
                     phone: @json($errors->first('phone')),
                     division_id: @json($errors->first('division_id')),
@@ -394,22 +405,20 @@
                     return '';
                 },
 
+                getGenderError() {
+                    if (this.serverErrors.gender) return this.serverErrors.gender;
+                    if (!this.touched.gender && !this.formData.gender) return '';
+
+                    if (!this.formData.gender) return 'Jenis kelamin wajib dipilih.';
+                    return '';
+                },
+
                 getUniversityError() {
                     if (this.serverErrors.university_name_display) return this.serverErrors.university_name_display;
                     if (!this.touched.university_name_display && !this.formData.university_name_display) return '';
 
                     const val = (this.formData.university_name_display || '').trim();
                     if (!val) return 'Asal universitas wajib diisi.';
-                    return '';
-                },
-
-                getNimError() {
-                    if (this.serverErrors.nim) return this.serverErrors.nim;
-                    if (!this.touched.nim && !this.formData.nim) return '';
-
-                    const val = (this.formData.nim || '').trim();
-                    if (!val) return 'NIM/NPM wajib diisi.';
-                    if (!/^[0-9]+$/.test(val)) return 'NIM/NPM hanya boleh berisi angka.';
                     return '';
                 },
 
@@ -481,8 +490,8 @@
                 get isFormValid() {
                     const nik = (this.formData.nik || '').trim();
                     const name = (this.formData.name || '').trim();
+                    const gender = this.formData.gender;
                     const uni = (this.formData.university_name_display || '').trim();
-                    const nim = (this.formData.nim || '').trim();
                     const study = (this.formData.study_program || '').trim();
                     const phone = (this.formData.phone || '').trim();
                     const div = this.formData.division_id;
@@ -493,8 +502,8 @@
 
                     const nikValid = /^[0-9]{16}$/.test(nik);
                     const nameValid = name.length >= 3;
+                    const genderValid = !!gender;
                     const uniValid = uni.length > 0;
-                    const nimValid = nim.length > 0 && /^[0-9]+$/.test(nim);
                     const studyValid = study.length > 0;
                     const phoneValid = /^[0-9]{10,15}$/.test(phone);
                     const divValid = !!div;
@@ -503,7 +512,7 @@
                     const startDateValid = !!startDate;
                     const endDateValid = !!endDate && (endDate >= startDate);
 
-                    return nikValid && nameValid && uniValid && nimValid && studyValid &&
+                    return nikValid && nameValid && genderValid && uniValid && studyValid &&
                            phoneValid && divValid && locValid && mentorValid &&
                            startDateValid && endDateValid;
                 }
