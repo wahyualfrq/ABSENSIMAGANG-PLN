@@ -1,7 +1,6 @@
 @props([
     'show' => false,
-    'status' => 'Menunggu Persetujuan Admin',
-    'redirectUrl' => route('attendance.history'),
+    'redirectUrl' => route('attendance.show'),
 ])
 
 <div x-show="{{ $show }}"
@@ -38,19 +37,14 @@
             </svg>
         </div>
 
-        <!-- Heading Text -->
-        <div>
+        <!-- Heading & Description Text -->
+        <div class="space-y-2">
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Pengajuan Berhasil Dikirim</h2>
-        </div>
-
-        <!-- Summary Details Box (Matching Wireframe 2) -->
-        <div class="bg-slate-100/90 border border-slate-200/70 rounded-2xl p-4 text-center space-y-1">
-            <p class="text-xs font-semibold text-slate-500">Status</p>
-            <p class="text-sm font-bold text-slate-900">{{ $status }}</p>
+            <p class="text-xs sm:text-sm font-semibold text-slate-500">Pengajuan Anda berhasil dikirim dan telah tersimpan pada sistem.</p>
         </div>
 
         <!-- Primary Action Button ("Kembali ke Beranda") -->
-        <div class="pt-1">
+        <div class="pt-2">
             <a href="{{ $redirectUrl }}"
                class="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold rounded-2xl text-sm sm:text-base flex items-center justify-center space-x-2 shadow-md transition-all duration-200 cursor-pointer">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

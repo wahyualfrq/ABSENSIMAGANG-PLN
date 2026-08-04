@@ -134,7 +134,6 @@
         <!-- REUSABLE SUCCESS MODAL (Matching Wireframe 2) -->
         <x-leave-success-modal
             show="showSuccessModal"
-            status="Menunggu Persetujuan Admin"
         />
 
     </div>

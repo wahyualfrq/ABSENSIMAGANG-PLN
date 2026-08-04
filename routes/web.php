@@ -61,9 +61,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/leave-requests', [AdminLeaveRequestController::class, 'index'])->name('leave-requests.index');
     Route::post('/admin/leave-requests/{leaveRequest}', [AdminLeaveRequestController::class, 'process'])->name('leave-requests.process')->middleware(\App\Http\Middleware\CheckRole::class.':admin');
 
-    // Reports PDF
+    // Reports PDF & Excel
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::post('/reports/download', [ReportController::class, 'download'])->name('reports.download');
+    Route::get('/reports/excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
 
     // Admin Only Master Data Routes
     Route::middleware(\App\Http\Middleware\CheckRole::class.':admin')->prefix('master')->name('master.')->group(function () {

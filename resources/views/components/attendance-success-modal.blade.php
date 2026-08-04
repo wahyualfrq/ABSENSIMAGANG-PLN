@@ -3,7 +3,6 @@
     'participantName' => '—',
     'checkInTime' => '—',
     'status' => 'Hadir',
-    'redirectUrl' => null,
 ])
 
 <div x-show="show"
@@ -14,13 +13,15 @@
      x-transition:leave-start="opacity-100"
      x-transition:leave-end="opacity-0"
      class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+     @click="show = false"
      style="display: none;">
 
-    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-5 relative shadow-2xl animate-in zoom-in-95 duration-200">
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-5 relative shadow-2xl animate-in zoom-in-95 duration-200"
+         @click.stop>
         
         <!-- Close Button (X) -->
         <button type="button" @click="show = false"
-                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-full hover:bg-slate-100 transition focus:outline-none"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-full hover:bg-slate-100 transition focus:outline-none cursor-pointer"
                 aria-label="Tutup popup">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
@@ -53,17 +54,6 @@
                 <span class="text-slate-500 font-medium">Status</span>
                 <span class="text-slate-900 font-bold" x-text="status || '{{ $status }}'"></span>
             </div>
-        </div>
-
-        <!-- Primary Action Button: Lihat Riwayat Absensi -->
-        <div class="pt-1">
-            <a href="{{ $redirectUrl ?? route('attendance.history') }}"
-               class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-sm transition-all duration-200 cursor-pointer">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <span>Lihat Riwayat Absensi</span>
-            </a>
         </div>
 
     </div>
