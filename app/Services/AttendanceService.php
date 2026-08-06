@@ -21,12 +21,10 @@ class AttendanceService
      */
     public function recordHadir(Participant $participant, array $data, UploadedFile|string $photoInput): Attendance
     {
-        // 1. Validate Business Rule: Participant must be Active
         if ($participant->status !== 'active') {
             throw new Exception('Akun peserta belum aktif atau telah ditolak.');
         }
 
-        // 2. Check for duplicate attendance today
         $existing = Attendance::where('participant_id', $participant->id)
             ->whereDate('attendance_date', now()->toDateString())
             ->first();
@@ -35,7 +33,6 @@ class AttendanceService
             throw new Exception('Anda sudah melakukan absensi untuk hari ini.');
         }
 
-        // 3. Geofencing Validation
         $officeLocation = $participant->location;
         if (! $officeLocation) {
             throw new Exception('Lokasi kantor penempatan tidak ditemukan.');
@@ -53,21 +50,17 @@ class AttendanceService
             throw new Exception('Posisi Anda berada di luar radius kantor penempatan (' . $officeLocation->radius_meters . 'm).');
         }
 
-        // 4. Save Photo to Storage
         $photoPath = $this->saveAttendancePhoto($participant, $photoInput);
 
-        // 5. Verify Face Recognition (Mock/API)
         $faceResult = $this->faceRecognitionService->verifyFace($participant, $photoPath);
         if (! $faceResult['verified']) {
             throw new Exception('Verifikasi wajah tidak cocok. Silakan coba kembali.');
         }
 
-        // 6. Check Late Status (> 08:00 WIB)
         $workStartTime = SystemSetting::getValue('work_start_time', '08:00');
         $currentTime = now()->format('H:i');
         $isLate = $currentTime > $workStartTime;
 
-        // 7. Store Attendance
         return Attendance::create([
             'participant_id' => $participant->id,
             'attendance_date' => now()->toDateString(),
@@ -125,13 +118,53 @@ class AttendanceService
             'latitude' => $data['latitude'] ?? null,
             'longitude' => $data['longitude'] ?? null,
             'photo_path' => $photoPath,
-            'daily_activity' => $data['daily_activity'],
+            'daily_activity' => $data['daily_activity'] ?? null,
             'activity_attachment_path' => $attachmentPath,
             'is_late' => $isLate,
             'verification_status' => 'verified',
             'similarity_score' => $faceResult['similarity'] ?? 0.95,
             'api_request_id' => $faceResult['request_id'] ?? null,
         ]);
+    }
+
+    /**
+     * Process Check-out (Pulang) Attendance.
+     */
+    public function recordPulang(Participant $participant, array $data, UploadedFile|string $photoInput): Attendance
+    {
+        if ($participant->status !== 'active') {
+            throw new Exception('Akun peserta belum aktif atau telah ditolak.');
+        }
+
+        $existing = Attendance::where('participant_id', $participant->id)
+            ->whereDate('attendance_date', now()->toDateString())
+            ->first();
+
+        if (! $existing) {
+            throw new Exception('Belum ada data presensi masuk untuk hari ini.');
+        }
+
+        if ($existing->check_out_time) {
+            throw new Exception('Anda sudah melakukan presensi pulang untuk hari ini.');
+        }
+
+        // Validate guest card number match for 'hadir'
+        if ($existing->type === 'hadir') {
+            $inputCard = trim($data['guest_card_number'] ?? '');
+            if ($inputCard !== $existing->guest_card_number) {
+                throw new Exception('Nomor kartu tidak sesuai dengan data presensi masuk.');
+            }
+        }
+
+        // Save photo documentation
+        $photoPath = $this->saveAttendancePhoto($participant, $photoInput);
+
+        // Update check_out_time
+        $existing->update([
+            'check_out_time' => now()->toTimeString(),
+        ]);
+
+        return $existing;
     }
 
     private function saveAttendancePhoto(Participant $participant, UploadedFile|string $photoInput): string

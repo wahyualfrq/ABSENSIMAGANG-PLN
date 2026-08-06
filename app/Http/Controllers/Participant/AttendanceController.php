@@ -149,13 +149,7 @@ class AttendanceController extends Controller
         }
     }
 
-    public function success(Attendance $attendance): View
-    {
-        $attendance->load('participant.university', 'participant.division');
-        return view('attendance.success', compact('attendance'));
-    }
-
-    public function history(Request $request): View
+    public function showPulangForm(Request $request): View|RedirectResponse
     {
         $nim = $request->query('nim');
         $participant = null;
@@ -171,42 +165,57 @@ class AttendanceController extends Controller
                     'nik' => '1234567890123456',
                     'nim' => 'NIK-AUTO',
                     'name' => 'Peserta Magang PLN',
-                    'study_program' => 'Teknik Informatika',
                     'status' => 'active',
                 ]);
         }
 
-        $participantId = $participant->id ?? 0;
+        return view('attendance.pulang', compact('participant'));
+    }
 
-        // Build filtered attendance query
-        $query = Attendance::with('participant')
-            ->where('participant_id', $participantId);
+    public function storePulang(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'guest_card_number' => ['required', 'string'],
+        ], [
+            'guest_card_number.required' => 'Nomor kartu tamu wajib diisi.',
+        ]);
 
-        if ($request->filled('start_date')) {
-            $query->whereDate('attendance_date', '>=', $request->start_date);
-        }
-        if ($request->filled('end_date')) {
-            $query->whereDate('attendance_date', '<=', $request->end_date);
-        }
-        if ($request->filled('status')) {
-            if ($request->status === 'terlambat') {
-                $query->where('is_late', true);
-            } elseif (in_array($request->status, ['hadir', 'wfh'])) {
-                $query->where('type', $request->status);
-            }
+        $nim = $request->input('nim');
+        $participant = null;
+
+        if ($nim) {
+            $participant = Participant::where('nim', $nim)->first();
         }
 
-        $attendances = $query->latest('attendance_date')->paginate(10)->withQueryString();
+        if (! $participant) {
+            $participant = Participant::where('status', 'active')->first()
+                ?? Participant::first();
+        }
 
-        // Compute real stats from ALL attendance records (no date filter for summary)
-        $allAttendances = Attendance::where('participant_id', $participantId)->get();
-        $stats = [
-            'total_hadir'    => $allAttendances->where('type', 'hadir')->count(),
-            'total_wfh'      => $allAttendances->where('type', 'wfh')->count(),
-            'total_izin'     => \App\Models\LeaveRequest::where('participant_id', $participantId)->count(),
-            'total_terlambat' => $allAttendances->where('is_late', true)->count(),
-        ];
+        if (! $participant) {
+            return back()->withInput()->with('error', 'Peserta tidak ditemukan.');
+        }
 
-        return view('attendance.history', compact('participant', 'attendances', 'stats'));
+        $photoInput = $request->file('photo') ?? $request->input('photo_base64');
+
+        try {
+            $attendance = $this->attendanceService->recordPulang($participant, $request->all(), $photoInput);
+            return redirect()->route('attendance.success', $attendance->id)
+                ->with('success', 'Absensi Pulang berhasil dicatat!');
+        } catch (Exception $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
+    }
+
+    public function success(Attendance $attendance): View
+    {
+        $attendance->load('participant.university', 'participant.division');
+        return view('attendance.success', compact('attendance'));
+    }
+
+    public function history(Request $request): RedirectResponse
+    {
+        // History page is removed per latest UX revision requirement
+        return redirect()->route('attendance.show');
     }
 }

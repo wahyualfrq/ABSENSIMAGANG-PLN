@@ -61,26 +61,52 @@
 
         </div>
 
-        <!-- STEP 2: PILIH JENIS KEHADIRAN (MATCHES UI WIREFRAME 100%) -->
+        <!-- STEP 2: PILIH JENIS KEHADIRAN (MATCHES WIREFRAME 100%) -->
         <div x-show="showChoicePage"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100"
              class="space-y-6">
 
-            <!-- Title & Subheading -->
-            <div class="space-y-1 text-left px-1">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pilih jenis kehadiran</h1>
-                <p class="text-xs sm:text-sm text-slate-600 font-medium">Tentukan cara Anda absen hari ini.</p>
+            <!-- Realtime Clock & Date Banner Card (Matching Wireframe Header) -->
+            <div class="bg-[#D9DDE2]/90 border border-slate-300/80 rounded-3xl p-6 text-center space-y-2 shadow-2xs">
+                <!-- Realtime Digital Clock (HH.MM.SS) -->
+                <div class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight font-mono" x-text="currentTime">
+                    00.00.00
+                </div>
+
+                <!-- Realtime Date (Hari, DD Bulan YYYY) -->
+                <div class="text-xs sm:text-sm font-bold text-slate-600" x-text="currentDate">
+                    -
+                </div>
+
+                <!-- Location Badge Pill -->
+                <div class="pt-1">
+                    <span class="inline-flex items-center space-x-1.5 px-3.5 py-1 bg-white/90 border border-slate-300/80 text-[11px] font-bold text-slate-700 rounded-full shadow-2xs">
+                        <span>📍</span>
+                        <span>PLN UID S2JB</span>
+                    </span>
+                </div>
+
+                <!-- Work Hours Footer -->
+                <div class="flex items-center justify-between pt-3 border-t border-slate-300/60 mt-3 text-[11px] font-bold text-slate-600">
+                    <span>Jam Masuk : 08.00 WIB</span>
+                    <span>Jam Keluar : 16.30 WIB</span>
+                </div>
+            </div>
+
+            <!-- Section Title -->
+            <div class="text-left px-1">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Pilih jenis kehadiran</h2>
             </div>
 
             <!-- Attendance Options Grid / List -->
             <div class="space-y-4">
                 
-                <!-- Card 1: Hadir (Direct Link to Absensi Hadir Page) -->
+                <!-- Card 1: Hadir (Absen Masuk di Kantor) -->
                 <x-attendance-option-card
-                    title="Hadir"
-                    description="Melakukan absensi di kantor menggunakan face recognition dan validasi lokasi"
+                    title="HADIR"
+                    description="Absen di Kantor dengan face recognition + lokasi"
                     href="{{ route('attendance.hadir') }}">
                     <x-slot name="icon">
                         <!-- Face Recognition Scanner Icon -->
@@ -95,7 +121,7 @@
                 <!-- Card 2: WFH -->
                 <x-attendance-option-card
                     title="WFH"
-                    description="Melakukan absensi dari rumah menggunakan face recognition dan validasi lokasi"
+                    description="Absen dari rumah menggunakan face recognition"
                     href="{{ route('attendance.wfh') }}">
                     <x-slot name="icon">
                         <!-- Laptop Icon -->
@@ -109,12 +135,25 @@
                 <!-- Card 3: Izin / Sakit -->
                 <x-attendance-option-card
                     title="Izin / Sakit"
-                    description="Mengajukan izin / sakit kepada Admin"
+                    description="Mengajukan perizinan"
                     href="{{ route('leave.create') }}">
                     <x-slot name="icon">
                         <!-- Document Icon -->
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </x-slot>
+                </x-attendance-option-card>
+
+                <!-- Card 4: Pulang (NEW MENU - Exit Icon) -->
+                <x-attendance-option-card
+                    title="Pulang"
+                    description="Absen pulang menggunakan face recognition + lokasi"
+                    href="{{ route('attendance.pulang') }}">
+                    <x-slot name="icon">
+                        <!-- Exit / Logout Icon -->
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
                     </x-slot>
                 </x-attendance-option-card>
@@ -129,6 +168,36 @@
         function attendanceChoice() {
             return {
                 showChoicePage: {{ request('step') === 'choice' ? 'true' : 'false' }},
+                currentTime: '',
+                currentDate: '',
+
+                init() {
+                    this.updateClock();
+                    setInterval(() => {
+                        this.updateClock();
+                    }, 1000);
+                },
+
+                updateClock() {
+                    const now = new Date();
+                    
+                    // Format HH.MM.SS
+                    const hours = String(now.getHours()).padStart(2, '0');
+                    const minutes = String(now.getMinutes()).padStart(2, '0');
+                    const seconds = String(now.getSeconds()).padStart(2, '0');
+                    this.currentTime = `${hours}.${minutes}.${seconds}`;
+
+                    // Format Hari, DD Bulan YYYY (Indonesian Locale)
+                    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                    
+                    const dayName = days[now.getDay()];
+                    const dateNum = String(now.getDate()).padStart(2, '0');
+                    const monthName = months[now.getMonth()];
+                    const year = now.getFullYear();
+
+                    this.currentDate = `${dayName}, ${dateNum} ${monthName} ${year}`;
+                }
             }
         }
     </script>
