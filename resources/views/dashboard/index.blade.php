@@ -3,15 +3,15 @@
 
     <div class="space-y-6 font-sans">
 
-        <!-- 1. SUMMARY METRIC CARDS (4 CARDS GRID MATCHING WIREFRAME) -->
+        <!-- 1. SUMMARY METRIC CARDS (4 CARDS GRID MATCHING WIREFRAME EXACTLY) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             <!-- Card 1: Total Peserta -->
-            <div class="bg-slate-200/80 border border-slate-300/70 rounded-2xl p-5 flex items-center justify-between hover:bg-slate-200 transition-all duration-200 shadow-2xs">
+            <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Total Peserta</p>
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $total_participants ?? 50 }}</h3>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-300/80 text-slate-800 flex items-center justify-center font-bold">
+                <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                     </svg>
@@ -19,12 +19,12 @@
             </div>
 
             <!-- Card 2: Peserta Hadir -->
-            <div class="bg-slate-200/80 border border-slate-300/70 rounded-2xl p-5 flex items-center justify-between hover:bg-slate-200 transition-all duration-200 shadow-2xs">
+            <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Peserta Hadir</p>
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_hadir ?? 43 }}</h3>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-300/80 text-slate-800 flex items-center justify-center font-bold">
+                <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
@@ -32,12 +32,12 @@
             </div>
 
             <!-- Card 3: Peserta WFH -->
-            <div class="bg-slate-200/80 border border-slate-300/70 rounded-2xl p-5 flex items-center justify-between hover:bg-slate-200 transition-all duration-200 shadow-2xs">
+            <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Peserta WFH</p>
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_wfh ?? 5 }}</h3>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-300/80 text-slate-800 flex items-center justify-center font-bold">
+                <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                     </svg>
@@ -45,12 +45,12 @@
             </div>
 
             <!-- Card 4: Izin / Sakit -->
-            <div class="bg-slate-200/80 border border-slate-300/70 rounded-2xl p-5 flex items-center justify-between hover:bg-slate-200 transition-all duration-200 shadow-2xs">
+            <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Izin / Sakit</p>
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_leave ?? 2 }}</h3>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-300/80 text-slate-800 flex items-center justify-center font-bold">
+                <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
@@ -62,11 +62,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
             <!-- Panel Left: Peserta yang belum Absen -->
-            <div class="bg-slate-200/70 border border-slate-300/70 rounded-3xl p-5 space-y-4 shadow-2xs flex flex-col justify-between">
+            <div class="bg-[#CDD1D6] border border-slate-300/60 rounded-3xl p-5 space-y-4 shadow-2xs flex flex-col justify-between">
                 <!-- Panel Title -->
-                <div class="flex items-center space-x-2 text-slate-800 font-extrabold text-sm px-1">
-                    <span class="text-amber-600">🕒</span>
-                    <span>Peserta yang belum Absen</span>
+                <div class="flex items-center space-x-2 text-[#744210] font-extrabold text-sm px-1">
+                    <span>🕒</span>
+                    <span class="text-slate-800">Peserta yang belum Absen</span>
                 </div>
 
                 <!-- Table Content Container -->
@@ -74,18 +74,18 @@
                     @if(isset($unabsent_participants) && $unabsent_participants->isNotEmpty())
                         <table class="w-full text-left text-xs font-semibold border-collapse">
                             <thead>
-                                <tr class="text-slate-600 border-b border-slate-300/60 pb-2">
-                                    <th class="py-2 px-2">Peserta</th>
-                                    <th class="py-2 px-2">Divisi</th>
-                                    <th class="py-2 px-2 text-right">Status</th>
+                                <tr class="text-slate-700 border-b border-slate-400/50 pb-2">
+                                    <th class="py-2.5 px-2">Peserta</th>
+                                    <th class="py-2.5 px-2">Divisi</th>
+                                    <th class="py-2.5 px-2 text-right">Status</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-300/40">
+                            <tbody class="divide-y divide-slate-400/30">
                                 @foreach($unabsent_participants as $unp)
-                                    <tr class="hover:bg-slate-300/30 transition">
+                                    <tr class="hover:bg-slate-300/40 transition">
                                         <!-- Participant Avatar + Name -->
                                         <td class="py-2.5 px-2 flex items-center space-x-2.5 font-bold text-slate-900">
-                                            <div class="w-7 h-7 rounded-full bg-slate-300 border border-slate-400/80 flex items-center justify-center text-slate-700 shrink-0">
+                                            <div class="w-7 h-7 rounded-full bg-slate-300 border border-slate-400 flex items-center justify-center text-slate-700 shrink-0">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                                 </svg>
@@ -121,10 +121,10 @@
             </div>
 
             <!-- Panel Right: Aktivitas Absensi Hari Ini -->
-            <div class="bg-slate-200/70 border border-slate-300/70 rounded-3xl p-5 space-y-4 shadow-2xs">
+            <div class="bg-[#CDD1D6] border border-slate-300/60 rounded-3xl p-5 space-y-4 shadow-2xs">
                 <!-- Panel Title -->
                 <div class="flex items-center space-x-2 text-slate-800 font-extrabold text-sm px-1">
-                    <span class="text-emerald-600">📈</span>
+                    <span class="text-emerald-700">📈</span>
                     <span>Aktivitas Absensi Hari Ini</span>
                 </div>
 
@@ -156,7 +156,7 @@
                                 {{ $latest_checkin ? date('H.i', strtotime($latest_checkin->check_in_time)) : '07.55' }}
                             </h4>
                             <p class="text-[11px] font-semibold text-slate-500 truncate max-w-[110px]">
-                                {{ $latest_checkin->participant->name ?? 'Putri Fathonah' }}
+                                {{ $latest_checkin->participant->name ?? 'putri Fathonah' }}
                             </p>
                         </div>
                         <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -259,11 +259,11 @@
                                                     WFH
                                                 </span>
                                             @elseif ($type === 'sakit')
-                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-rose-400 rounded-full min-w-[75px]">
+                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-[#F43F5E] rounded-full min-w-[75px]">
                                                     Sakit
                                                 </span>
                                             @else
-                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-slate-400 rounded-full min-w-[75px]">
+                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-[#94A3B8] rounded-full min-w-[75px]">
                                                     Izin
                                                 </span>
                                             @endif
@@ -294,7 +294,7 @@
                                     <td colspan="5" class="px-4 py-12 text-center text-slate-400 font-medium">
                                         <div class="flex flex-col items-center justify-center space-y-2">
                                             <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                                             </svg>
                                             <span class="text-xs sm:text-sm">Belum ada data absensi hari ini.</span>
                                         </div>
@@ -306,38 +306,30 @@
                 </div>
 
                 <!-- 4. MODERN PAGINATION COMPONENT (< 1 2 ... 10 >) -->
-                <div class="flex items-center justify-center space-x-2 pt-2 pb-1 font-sans"
+                <div class="flex items-center justify-end space-x-2 pt-2 pb-1 font-sans"
                      x-data="{
                          currentPage: 1,
                          totalPages: 10,
-                         get pageNumbers() {
-                             let start = Math.max(1, Math.min(this.currentPage, this.totalPages - 2));
-                             return [start, start + 1];
-                         },
-                         nextPage() {
-                             if (this.currentPage < this.totalPages) {
-                                 this.currentPage++;
-                             }
-                         },
-                         prevPage() {
-                             if (this.currentPage > 1) {
-                                 this.currentPage--;
-                             }
-                         },
                          setPage(p) {
                              this.currentPage = p;
                          }
                      }">
 
-                    <!-- Page Number Buttons (1 2) -->
-                    <template x-for="p in [1, 2]" :key="p">
-                        <button type="button"
-                            @click="setPage(p)"
-                            :class="currentPage === p ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
-                            class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer"
-                            x-text="p">
-                        </button>
-                    </template>
+                    <!-- Page 1 Button -->
+                    <button type="button"
+                        @click="setPage(1)"
+                        :class="currentPage === 1 ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
+                        class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer">
+                        1
+                    </button>
+
+                    <!-- Page 2 Button -->
+                    <button type="button"
+                        @click="setPage(2)"
+                        :class="currentPage === 2 ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
+                        class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer">
+                        2
+                    </button>
 
                     <!-- Ellipsis Indicator (...) -->
                     <span class="w-9 h-9 text-slate-500 text-xs flex items-center justify-center font-bold">
@@ -354,10 +346,8 @@
 
                     <!-- Chevron Right (>) Next Page Button -->
                     <button type="button"
-                        @click="nextPage()"
-                        :disabled="currentPage === totalPages"
-                        :class="currentPage === totalPages ? 'opacity-40 cursor-not-allowed bg-slate-200 text-slate-400' : 'bg-slate-200/80 text-slate-700 hover:bg-slate-300 cursor-pointer'"
-                        class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center transition"
+                        @click="if(currentPage < 10) currentPage++"
+                        class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-200/80 text-slate-700 hover:bg-slate-300 cursor-pointer transition"
                         aria-label="Next page">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
