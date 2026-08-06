@@ -11,16 +11,73 @@ class DashboardService
     public function getDashboardMetrics(): array
     {
         $today = now()->toDateString();
+        $activeCount = Participant::active()->count();
+        $totalParticipants = Participant::count();
+
+        $todayHadir = Attendance::today()->hadir()->count();
+        $todayWfh = Attendance::today()->wfh()->count();
+        $todayLeave = LeaveRequest::whereDate('request_date', $today)->count();
+
+        // 1. Peserta yang belum Absen
+        $attendedParticipantIds = Attendance::today()->pluck('participant_id')->toArray();
+        $unabsentParticipants = Participant::active()
+            ->whereNotIn('id', $attendedParticipantIds)
+            ->with('division')
+            ->take(5)
+            ->get();
+
+        // 2. Earliest & Latest Check-in
+        $earliestCheckin = Attendance::today()
+            ->whereNotNull('check_in_time')
+            ->with('participant')
+            ->orderBy('check_in_time', 'asc')
+            ->first();
+
+        $latestCheckin = Attendance::today()
+            ->whereNotNull('check_in_time')
+            ->with('participant')
+            ->orderBy('check_in_time', 'desc')
+            ->first();
+
+        // 3. Average Check-in Time
+        $todayAttendancesTimes = Attendance::today()
+            ->whereNotNull('check_in_time')
+            ->pluck('check_in_time');
+
+        $avgTimeFormatted = '07.40';
+        if ($todayAttendancesTimes->isNotEmpty()) {
+            $totalSeconds = 0;
+            foreach ($todayAttendancesTimes as $timeStr) {
+                $parts = explode(':', $timeStr);
+                $seconds = ($parts[0] * 3600) + ($parts[1] * 60) + ($parts[2] ?? 0);
+                $totalSeconds += $seconds;
+            }
+            $avgSeconds = (int) ($totalSeconds / $todayAttendancesTimes->count());
+            $hours = str_pad(floor($avgSeconds / 3600), 2, '0', STR_PAD_LEFT);
+            $minutes = str_pad(floor(($avgSeconds % 3600) / 60), 2, '0', STR_PAD_LEFT);
+            $avgTimeFormatted = "{$hours}.{$minutes}";
+        }
+
+        // 4. Attendance Rate Percentage
+        $totalPresentToday = $todayHadir + $todayWfh;
+        $attendanceRate = $activeCount > 0 
+            ? round(($totalPresentToday / $activeCount) * 100) . '%'
+            : '0%';
 
         return [
-            'total_participants' => Participant::count(),
-            'active_participants' => Participant::active()->count(),
-            'pending_participants' => Participant::pending()->count(),
-            'today_hadir' => Attendance::today()->hadir()->count(),
-            'today_wfh' => Attendance::today()->wfh()->count(),
-            'today_late' => Attendance::today()->late()->count(),
-            'today_leave' => LeaveRequest::whereDate('request_date', $today)->approved()->count(),
-            'recent_attendances' => Attendance::with(['participant.university', 'participant.division'])
+            'total_participants'     => $totalParticipants,
+            'active_participants'    => $activeCount,
+            'pending_participants'   => Participant::pending()->count(),
+            'today_hadir'            => $todayHadir,
+            'today_wfh'              => $todayWfh,
+            'today_late'             => Attendance::today()->late()->count(),
+            'today_leave'            => $todayLeave,
+            'unabsent_participants'  => $unabsentParticipants,
+            'earliest_checkin'       => $earliestCheckin,
+            'latest_checkin'         => $latestCheckin,
+            'avg_checkin_time'       => $avgTimeFormatted,
+            'attendance_rate'        => $attendanceRate,
+            'recent_attendances'     => Attendance::with(['participant.university', 'participant.division'])
                 ->latest()
                 ->take(10)
                 ->get(),
