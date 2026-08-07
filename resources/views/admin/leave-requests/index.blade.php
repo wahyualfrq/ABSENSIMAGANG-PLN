@@ -1,4 +1,4 @@
-<x-app-layout title="Konfirmasi Pengajuan - SIMAGANG PLN" :hideTopbar="true">
+<x-app-layout title="Konfirmasi Pengajuan - SIMAGANG PLN">
 
     @php
         // Prepare database items array strictly from database $leaveRequests (No Hardcoded Dummy Data)
@@ -23,7 +23,7 @@
         }
     @endphp
 
-    <!-- Main Container with Alpine.js State for Real-Time Search, Filter Status, Filter Date, Drawer & Async Approval -->
+    <!-- Main Container with Alpine.js State for Real-Time Search, Filter Status, Filter Date, Drawer & PDF/Image Previewer -->
     <div class="space-y-6 font-sans pt-2"
         x-data="{
             searchQuery: '',
@@ -36,6 +36,28 @@
             isSubmitting: false,
             toastVisible: {{ session('success') ? 'true' : 'false' }},
             toastMessage: '{{ session('success') ?? '' }}',
+
+            // Previewer Zoom State
+            zoomLevel: 100,
+
+            zoomIn() {
+                if (this.zoomLevel < 250) this.zoomLevel += 25;
+            },
+            zoomOut() {
+                if (this.zoomLevel > 50) this.zoomLevel -= 25;
+            },
+            resetZoom() {
+                this.zoomLevel = 100;
+            },
+            isPdf(path) {
+                if (!path) return false;
+                return path.toLowerCase().includes('.pdf');
+            },
+            isImage(path) {
+                if (!path) return false;
+                const ext = path.toLowerCase();
+                return ext.includes('.jpg') || ext.includes('.jpeg') || ext.includes('.png') || ext.includes('.webp') || ext.includes('.gif') || ext.includes('.svg');
+            },
 
             get filteredItems() {
                 return this.items.filter(item => {
@@ -57,6 +79,7 @@
             openReviewDrawer(item) {
                 this.selectedItem = item;
                 this.adminNote = '';
+                this.zoomLevel = 100;
                 this.drawerOpen = true;
             },
             closeDrawer() {
@@ -136,17 +159,10 @@
             <input type="hidden" name="rejection_reason" x-ref="reasonInput" value="">
         </form>
 
-        <!-- 1. PAGE TITLE & TOPBAR-REMOVED WORKSPACE (Shifted to top) -->
+        <!-- 1. PAGE TITLE & WORKSPACE HEADER -->
         <div class="space-y-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-3">
-                    <!-- Mobile Hamburger Drawer Toggle (Since Topbar is hidden) -->
-                    <button type="button" @click="sidebarOpen = true"
-                        class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-900 focus:outline-none cursor-pointer shadow-2xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Data Konfirmasi Pengajuan</h1>
                 </div>
             </div>
@@ -219,7 +235,7 @@
                                 </div>
                             </div>
 
-                            <!-- Status Badge (Matching Wireframe Status Colors) -->
+                            <!-- Status Badge -->
                             <div>
                                 <span x-show="item.status === 'pending'" class="px-3.5 py-1 text-[11px] font-bold text-[#9C6ADE] bg-[#F3E8FF] rounded-full inline-block">
                                     Menunggu
@@ -252,7 +268,7 @@
                 </template>
             </div>
 
-            <!-- Professional Empty State (Shown when DB has 0 items or search/filter matches 0 items) -->
+            <!-- Professional Empty State -->
             <div x-show="filteredItems.length === 0" class="bg-white border border-slate-200/90 rounded-3xl p-12 text-center space-y-4 shadow-xs">
                 <div class="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 mx-auto">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -266,7 +282,7 @@
             </div>
         </div>
 
-        <!-- 4. RIGHT SLIDE-OVER REVIEW DRAWER -->
+        <!-- 4. RIGHT SLIDE-OVER REVIEW DRAWER (WITH EMBEDDED PDF & IMAGE VIEWER) -->
         <div x-show="drawerOpen"
             x-transition:enter="transition-opacity ease-linear duration-200"
             x-transition:enter-start="opacity-0"
@@ -278,7 +294,7 @@
             style="display: none;"
             @click="closeDrawer()">
 
-            <!-- Drawer Container Panel -->
+            <!-- Drawer Container Panel (Expanded to max-w-xl for optimal Document & Image Viewing) -->
             <div x-show="drawerOpen"
                 x-transition:enter="transition ease-in-out duration-300 transform"
                 x-transition:enter-start="translate-x-full"
@@ -286,7 +302,7 @@
                 x-transition:leave="transition ease-in-out duration-300 transform"
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="translate-x-full"
-                class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between p-6 sm:p-7 overflow-y-auto"
+                class="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col justify-between p-6 sm:p-7 overflow-y-auto"
                 @click.stop>
 
                 <div class="space-y-6">
@@ -302,8 +318,8 @@
 
                     <template x-if="selectedItem">
                         <div class="space-y-6">
-                            <!-- Profile Header Box Inside Drawer -->
-                            <div class="bg-slate-100/90 border border-slate-200/80 rounded-3xl p-6 text-center space-y-3">
+                            <!-- 1. Profile Header Box Inside Drawer -->
+                            <div class="bg-slate-100/90 border border-slate-200/80 rounded-3xl p-5 text-center space-y-3">
                                 <div class="w-20 h-20 rounded-full bg-slate-200 border-2 border-slate-300 flex items-center justify-center text-slate-700 mx-auto overflow-hidden shadow-xs">
                                     <template x-if="selectedItem.photo">
                                         <img :src="selectedItem.photo" :alt="selectedItem.name" class="w-full h-full object-cover">
@@ -334,46 +350,148 @@
                                 </div>
                             </div>
 
-                            <!-- Details Section: Type, Date & Reason -->
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-sm font-extrabold text-slate-900" x-text="selectedItem.type"></span>
-                                    <span class="text-xs font-semibold text-slate-500 flex items-center space-x-1">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                        </svg>
-                                        <span x-text="selectedItem.date_formatted"></span>
-                                    </span>
-                                </div>
-                                <p class="text-xs text-slate-600 leading-relaxed font-normal bg-slate-50 p-4 rounded-2xl border border-slate-200/60" x-text="selectedItem.reason"></p>
+                            <!-- 2. Jenis Pengajuan & Tanggal -->
+                            <div class="flex items-center justify-between px-1">
+                                <span class="text-sm font-extrabold text-slate-900" x-text="selectedItem.type"></span>
+                                <span class="text-xs font-semibold text-slate-500 flex items-center space-x-1">
+                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span x-text="selectedItem.date_formatted"></span>
+                                </span>
                             </div>
 
-                            <!-- Attachment Section -->
+                            <!-- 3. Alasan Pengajuan -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-slate-700">Alasan</label>
+                                <p class="text-xs text-slate-700 leading-relaxed font-semibold bg-slate-50 p-4 rounded-2xl border border-slate-200/80" x-text="selectedItem.reason"></p>
+                            </div>
+
+                            <!-- 4. FILE REVIEW (AREA PREVIEW UTAMA REAL-TIME PDF & IMAGE VIEWER) -->
                             <div class="space-y-2">
-                                <template x-if="selectedItem.attachment_path">
-                                    <a :href="selectedItem.attachment_path" target="_blank"
-                                        class="flex items-center space-x-3 p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 hover:bg-slate-200/70 transition shadow-2xs cursor-pointer group">
-                                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                <div class="flex items-center justify-between px-1">
+                                    <label class="block text-xs font-extrabold text-slate-900 uppercase tracking-wider">FILE REVIEW</label>
+                                    <template x-if="selectedItem?.attachment_path">
+                                        <a :href="selectedItem.attachment_path" target="_blank" class="text-[11px] font-bold text-[#00A2E9] hover:underline flex items-center space-x-1">
+                                            <span>Buka Tab Baru</span>
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                             </svg>
-                                        </div>
-                                        <div class="overflow-hidden">
-                                            <span class="block text-xs font-bold text-slate-900 group-hover:text-pln-blue truncate" x-text="selectedItem.attachment_name"></span>
-                                            <span class="block text-[10px] text-slate-500">PDF . 248 KB</span>
-                                        </div>
-                                    </a>
-                                </template>
+                                        </a>
+                                    </template>
+                                </div>
 
-                                <template x-if="!selectedItem.attachment_path">
-                                    <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70 text-center text-xs font-semibold text-slate-400">
-                                        Tidak ada lampiran
+                                <!-- Preview Area Box (Tinggi Tetap ~500px, Background Putih, Scrollable) -->
+                                <div class="bg-white border border-slate-300 rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between" style="height: 480px;">
+                                    
+                                    <!-- Preview Display Content Container -->
+                                    <div class="flex-1 overflow-auto bg-slate-100/50 p-2 flex items-center justify-center relative">
+                                        <template x-if="selectedItem?.attachment_path">
+                                            <div class="w-full h-full flex items-center justify-center overflow-auto">
+                                                
+                                                <!-- Case A: File PDF Viewer Inline (Membaca seluruh halaman PDF) -->
+                                                <template x-if="isPdf(selectedItem.attachment_path)">
+                                                    <div class="w-full h-full flex flex-col items-center justify-center transition-transform duration-200 origin-top"
+                                                         :style="`transform: scale(${zoomLevel / 100});`">
+                                                        <iframe :src="selectedItem.attachment_path + '#toolbar=1&navpanes=0&scrollbar=1'" 
+                                                                class="w-full h-full border-0 rounded-xl bg-white shadow-xs"></iframe>
+                                                    </div>
+                                                </template>
+
+                                                <!-- Case B: File Gambar Viewer Inline (JPG, JPEG, PNG, WEBP) -->
+                                                <template x-if="isImage(selectedItem.attachment_path)">
+                                                    <div class="w-full h-full flex items-center justify-center overflow-auto p-2">
+                                                        <img :src="selectedItem.attachment_path" 
+                                                             :alt="selectedItem.attachment_name"
+                                                             class="max-w-full max-h-full object-contain rounded-lg transition-transform duration-200 shadow-xs"
+                                                             :style="`transform: scale(${zoomLevel / 100}); transform-origin: center center;`" />
+                                                    </div>
+                                                </template>
+
+                                                <!-- Case C: File Tipe Lain (Docx / Zip Fallback) -->
+                                                <template x-if="!isPdf(selectedItem.attachment_path) && !isImage(selectedItem.attachment_path)">
+                                                    <div class="p-6 text-center space-y-3">
+                                                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center mx-auto">
+                                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                                            </svg>
+                                                        </div>
+                                                        <span class="text-xs font-bold text-slate-800 block truncate max-w-xs" x-text="selectedItem.attachment_name"></span>
+                                                        <a :href="selectedItem.attachment_path" download class="inline-flex items-center space-x-2 px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-900 transition">
+                                                            <span>Unduh Lampiran</span>
+                                                        </a>
+                                                    </div>
+                                                </template>
+
+                                            </div>
+                                        </template>
+
+                                        <!-- Case D: Belum/Tidak Ada Lampiran -->
+                                        <template x-if="!selectedItem?.attachment_path">
+                                            <div class="text-center p-6 space-y-2">
+                                                <svg class="w-10 h-10 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                                </svg>
+                                                <p class="text-xs font-bold text-slate-400">Peserta tidak mengunggah file lampiran.</p>
+                                            </div>
+                                        </template>
                                     </div>
-                                </template>
+
+                                    <!-- PDF / Image Toolbar Bar (Zoom In, Zoom Out, Reset, Format Badge) -->
+                                    <template x-if="selectedItem?.attachment_path">
+                                        <div class="bg-slate-200/90 border-t border-slate-300/80 px-4 py-2.5 flex items-center justify-between text-xs text-slate-700 font-bold shrink-0">
+                                            
+                                            <!-- Format Info Badge -->
+                                            <div class="flex items-center space-x-2">
+                                                <template x-if="isPdf(selectedItem.attachment_path)">
+                                                    <span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 shadow-2xs flex items-center space-x-1">
+                                                        <span>📄</span>
+                                                        <span>Dokumen PDF</span>
+                                                    </span>
+                                                </template>
+                                                <template x-if="isImage(selectedItem.attachment_path)">
+                                                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 shadow-2xs flex items-center space-x-1">
+                                                        <span>🖼️</span>
+                                                        <span>Lampiran Gambar</span>
+                                                    </span>
+                                                </template>
+                                            </div>
+
+                                            <!-- Zoom In / Zoom Out Toolbar Controls -->
+                                            <div class="flex items-center space-x-1 bg-white border border-slate-300/70 rounded-xl p-1 shadow-2xs">
+                                                <!-- Zoom Out (-) Button -->
+                                                <button type="button" @click="zoomOut()" :disabled="zoomLevel <= 50"
+                                                    class="p-1 rounded-lg hover:bg-slate-100 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer" title="Zoom Out (-)">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/>
+                                                    </svg>
+                                                </button>
+
+                                                <!-- Zoom Percentage Level -->
+                                                <span class="text-[11px] font-extrabold text-slate-800 px-2 min-w-[42px] text-center select-none" x-text="zoomLevel + '%'"></span>
+
+                                                <!-- Zoom In (+) Button -->
+                                                <button type="button" @click="zoomIn()" :disabled="zoomLevel >= 250"
+                                                    class="p-1 rounded-lg hover:bg-slate-100 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer" title="Zoom In (+)">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                                                    </svg>
+                                                </button>
+
+                                                <!-- Reset Zoom Button -->
+                                                <button type="button" @click="resetZoom()"
+                                                    class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition cursor-pointer text-[10px] font-bold px-1.5" title="Reset Zoom">
+                                                    Reset
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </template>
+                                </div>
                             </div>
 
-                            <!-- Admin Note Textarea -->
-                            <div class="space-y-1.5 pt-2">
+                            <!-- 5. Catatan Admin Textarea -->
+                            <div class="space-y-1.5 pt-1">
                                 <label class="block text-xs font-bold text-slate-700">Catatan admin (Opsional)</label>
                                 <textarea x-model="adminNote" rows="3" placeholder="Tuliskan catatan untuk peserta..."
                                     class="w-full p-3.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs resize-none"></textarea>
@@ -382,7 +500,7 @@
                     </template>
                 </div>
 
-                <!-- Action Buttons: TERIMA (Green) & TOLAK (Red) -->
+                <!-- 6. Action Buttons: TERIMA (Green) & TOLAK (Red) -->
                 <div class="pt-6 border-t border-slate-100 flex items-center space-x-3">
                     <button type="button"
                         @click="submitDecision('approve')"

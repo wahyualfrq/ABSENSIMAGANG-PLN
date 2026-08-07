@@ -64,6 +64,12 @@ class DashboardService
             ? round(($totalPresentToday / $activeCount) * 100) . '%'
             : '0%';
 
+        // 5. Riwayat Absen Hari Ini (Database Pagination 10 Items per Page)
+        $recentAttendances = Attendance::today()
+            ->with(['participant.university', 'participant.division', 'participant.faceEnrollment'])
+            ->latest()
+            ->paginate(10);
+
         return [
             'total_participants'     => $totalParticipants,
             'active_participants'    => $activeCount,
@@ -77,10 +83,7 @@ class DashboardService
             'latest_checkin'         => $latestCheckin,
             'avg_checkin_time'       => $avgTimeFormatted,
             'attendance_rate'        => $attendanceRate,
-            'recent_attendances'     => Attendance::with(['participant.university', 'participant.division'])
-                ->latest()
-                ->take(10)
-                ->get(),
+            'recent_attendances'     => $recentAttendances,
         ];
     }
 }

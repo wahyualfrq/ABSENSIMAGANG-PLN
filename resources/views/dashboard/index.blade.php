@@ -9,7 +9,7 @@
             <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Total Peserta</p>
-                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $total_participants ?? 50 }}</h3>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $total_participants ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -22,7 +22,7 @@
             <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Peserta Hadir</p>
-                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_hadir ?? 43 }}</h3>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_hadir ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -35,7 +35,7 @@
             <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Peserta WFH</p>
-                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_wfh ?? 5 }}</h3>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_wfh ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,7 +48,7 @@
             <div class="bg-[#CDD1D6] rounded-2xl p-5 flex items-center justify-between shadow-2xs border border-slate-300/40">
                 <div class="space-y-1">
                     <p class="text-xs font-bold text-slate-600">Izin / Sakit</p>
-                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_leave ?? 2 }}</h3>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $today_leave ?? 0 }}</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-[#B0B5BB] text-slate-800 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@
                                         </td>
                                         <!-- Division -->
                                         <td class="py-2.5 px-2 text-slate-700 font-semibold">
-                                            {{ $unp->division->name ?? 'Perencanaan' }}
+                                            {{ $unp->division->name ?? '-' }}
                                         </td>
                                         <!-- Status Badge (Belum Absen) -->
                                         <td class="py-2.5 px-2 text-right">
@@ -135,10 +135,10 @@
                         <div class="space-y-1">
                             <p class="text-[11px] font-bold text-slate-500">Check in terawal</p>
                             <h4 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                                {{ $earliest_checkin ? date('H.i', strtotime($earliest_checkin->check_in_time)) : '07.15' }}
+                                {{ $earliest_checkin ? date('H.i', strtotime($earliest_checkin->check_in_time)) : '-' }}
                             </h4>
                             <p class="text-[11px] font-semibold text-slate-500 truncate max-w-[110px]">
-                                {{ $earliest_checkin->participant->name ?? 'Vira Calista' }}
+                                {{ $earliest_checkin->participant->name ?? '-' }}
                             </p>
                         </div>
                         <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -153,10 +153,10 @@
                         <div class="space-y-1">
                             <p class="text-[11px] font-bold text-slate-500">Check in terakhir</p>
                             <h4 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                                {{ $latest_checkin ? date('H.i', strtotime($latest_checkin->check_in_time)) : '07.55' }}
+                                {{ $latest_checkin ? date('H.i', strtotime($latest_checkin->check_in_time)) : '-' }}
                             </h4>
                             <p class="text-[11px] font-semibold text-slate-500 truncate max-w-[110px]">
-                                {{ $latest_checkin->participant->name ?? 'putri Fathonah' }}
+                                {{ $latest_checkin->participant->name ?? '-' }}
                             </p>
                         </div>
                         <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -176,7 +176,7 @@
                             </div>
                             <div>
                                 <p class="text-[11px] font-bold text-slate-500">Rata - rata checkin</p>
-                                <h4 class="text-xl font-black text-slate-900 tracking-tight">{{ $avg_checkin_time ?? '07.40' }}</h4>
+                                <h4 class="text-xl font-black text-slate-900 tracking-tight">{{ $avg_checkin_time ?? '-' }}</h4>
                             </div>
                         </div>
                     </div>
@@ -185,7 +185,7 @@
                     <div class="flex items-center justify-between pt-4 border-t border-slate-100 pl-4">
                         <div>
                             <p class="text-[11px] font-bold text-slate-500">Tingkat kehadiran</p>
-                            <h4 class="text-xl font-black text-slate-900 tracking-tight">{{ $attendance_rate ?? '95%' }}</h4>
+                            <h4 class="text-xl font-black text-slate-900 tracking-tight">{{ $attendance_rate ?? '0%' }}</h4>
                         </div>
                         <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,7 +198,7 @@
 
         </div>
 
-        <!-- 3. BOTTOM SECTION: RIWAYAT ABSEN TABLE (MATCHING WIREFRAME LAYOUT & BADGES) -->
+        <!-- 3. BOTTOM SECTION: RIWAYAT ABSEN HARI INI (DATABASE DYNAMIC & REAL PAGINATION) -->
         <div class="space-y-4 pt-2">
             <!-- Section Heading Title -->
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Riwayat Absen</h2>
@@ -221,7 +221,7 @@
 
                         <!-- Table Body -->
                         <tbody class="divide-y divide-slate-100 font-medium text-xs sm:text-sm">
-                            @if (isset($recent_attendances) && $recent_attendances->isNotEmpty())
+                            @if (isset($recent_attendances) && $recent_attendances->count() > 0)
                                 @foreach ($recent_attendances as $att)
                                     <tr class="hover:bg-slate-50/80 transition-colors duration-150">
                                         <!-- Avatar Icon + Nama Peserta -->
@@ -242,10 +242,10 @@
 
                                         <!-- Jam -->
                                         <td class="px-4 py-3.5 text-slate-700 font-semibold whitespace-nowrap font-mono">
-                                            {{ $att->check_in_time ? date('H.i', strtotime($att->check_in_time)) : '07.45' }}
+                                            {{ $att->check_in_time ? date('H.i', strtotime($att->check_in_time)) : '-' }}
                                         </td>
 
-                                        <!-- Jenis Kehadiran Badge (Hadir, WFH, Izin, Sakit) -->
+                                        <!-- Jenis Kehadiran Badge (Hadir, WFH, Izin, Sakit, Pulang) -->
                                         <td class="px-4 py-3.5 whitespace-nowrap">
                                             @php
                                                 $type = strtolower($att->type);
@@ -257,6 +257,10 @@
                                             @elseif ($type === 'wfh')
                                                 <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-[#2B4C7E] rounded-full min-w-[75px]">
                                                     WFH
+                                                </span>
+                                            @elseif ($type === 'pulang')
+                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-[#00A2E9] rounded-full min-w-[75px]">
+                                                    Pulang
                                                 </span>
                                             @elseif ($type === 'sakit')
                                                 <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-bold text-white bg-[#F43F5E] rounded-full min-w-[75px]">
@@ -271,14 +275,22 @@
 
                                         <!-- Divisi -->
                                         <td class="px-4 py-3.5 text-slate-700 font-semibold whitespace-nowrap">
-                                            {{ $att->participant->division->name ?? 'Perencanaan' }}
+                                            {{ $att->participant->division->name ?? '-' }}
                                         </td>
 
-                                        <!-- Status Badge (Tepat waktu, Terlambat, Pending, Disetujui, Ditolak) -->
+                                        <!-- Status Badge (Tepat Waktu, Terlambat, Pending, Disetujui, Ditolak) -->
                                         <td class="px-4 py-3.5 text-right whitespace-nowrap">
                                             @if ($att->is_late)
                                                 <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-extrabold text-white bg-[#E53E3E] rounded-full min-w-[100px]">
                                                     Terlambat
+                                                </span>
+                                            @elseif ($att->verification_status === 'pending')
+                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-extrabold text-slate-900 bg-[#ECC94B] rounded-full min-w-[100px]">
+                                                    Pending
+                                                </span>
+                                            @elseif ($att->verification_status === 'rejected')
+                                                <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-extrabold text-white bg-[#E53E3E] rounded-full min-w-[100px]">
+                                                    Ditolak
                                                 </span>
                                             @else
                                                 <span class="inline-flex items-center justify-center px-4 py-1 text-xs font-extrabold text-white bg-[#38A169] rounded-full min-w-[100px]">
@@ -289,14 +301,14 @@
                                     </tr>
                                 @endforeach
                             @else
-                                <!-- Clean Empty State when no attendance records exist -->
+                                <!-- Clean Empty State when no attendance records exist for today -->
                                 <tr>
                                     <td colspan="5" class="px-4 py-12 text-center text-slate-400 font-medium">
                                         <div class="flex flex-col items-center justify-center space-y-2">
                                             <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                                             </svg>
-                                            <span class="text-xs sm:text-sm">Belum ada data absensi hari ini.</span>
+                                            <span class="text-xs sm:text-sm font-semibold text-slate-600">Belum ada data absensi hari ini.</span>
                                         </div>
                                     </td>
                                 </tr>
@@ -305,55 +317,53 @@
                     </table>
                 </div>
 
-                <!-- 4. MODERN PAGINATION COMPONENT (< 1 2 ... 10 >) -->
-                <div class="flex items-center justify-end space-x-2 pt-2 pb-1 font-sans"
-                     x-data="{
-                         currentPage: 1,
-                         totalPages: 10,
-                         setPage(p) {
-                             this.currentPage = p;
-                         }
-                     }">
+                <!-- 4. REAL DATABASE PAGINATION CONTROLS MATCHING UI WIREFRAME -->
+                @if (isset($recent_attendances) && $recent_attendances->hasPages())
+                    <div class="flex items-center justify-end space-x-2 pt-2 pb-1 font-sans">
+                        {{-- Previous Page Button --}}
+                        @if ($recent_attendances->onFirstPage())
+                            <span class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-100 text-slate-400 cursor-not-allowed opacity-60" aria-disabled="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                            </span>
+                        @else
+                            <a href="{{ $recent_attendances->previousPageUrl() }}" class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition" aria-label="Previous page">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                            </a>
+                        @endif
 
-                    <!-- Page 1 Button -->
-                    <button type="button"
-                        @click="setPage(1)"
-                        :class="currentPage === 1 ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
-                        class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer">
-                        1
-                    </button>
+                        {{-- Dynamic Page Numbers --}}
+                        @foreach ($recent_attendances->getUrlRange(1, $recent_attendances->lastPage()) as $page => $url)
+                            @if ($page == $recent_attendances->currentPage())
+                                <span class="w-9 h-9 rounded-xl text-xs flex items-center justify-center bg-slate-300 text-slate-900 font-extrabold shadow-2xs">
+                                    {{ $page }}
+                                </span>
+                            @else
+                                <a href="{{ $url }}" class="w-9 h-9 rounded-xl text-xs flex items-center justify-center bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300 transition">
+                                    {{ $page }}
+                                </a>
+                            @endif
+                        @endforeach
 
-                    <!-- Page 2 Button -->
-                    <button type="button"
-                        @click="setPage(2)"
-                        :class="currentPage === 2 ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
-                        class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer">
-                        2
-                    </button>
-
-                    <!-- Ellipsis Indicator (...) -->
-                    <span class="w-9 h-9 text-slate-500 text-xs flex items-center justify-center font-bold">
-                        ...
-                    </span>
-
-                    <!-- Page 10 Button -->
-                    <button type="button"
-                        @click="setPage(10)"
-                        :class="currentPage === 10 ? 'bg-slate-300 text-slate-900 font-extrabold shadow-2xs' : 'bg-slate-200/80 text-slate-700 font-semibold hover:bg-slate-300'"
-                        class="w-9 h-9 rounded-xl text-xs flex items-center justify-center transition cursor-pointer">
-                        10
-                    </button>
-
-                    <!-- Chevron Right (>) Next Page Button -->
-                    <button type="button"
-                        @click="if(currentPage < 10) currentPage++"
-                        class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-200/80 text-slate-700 hover:bg-slate-300 cursor-pointer transition"
-                        aria-label="Next page">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </button>
-                </div>
+                        {{-- Next Page Button --}}
+                        @if ($recent_attendances->hasMorePages())
+                            <a href="{{ $recent_attendances->nextPageUrl() }}" class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition" aria-label="Next page">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        @else
+                            <span class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center bg-slate-100 text-slate-400 cursor-not-allowed opacity-60" aria-disabled="true">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                        @endif
+                    </div>
+                @endif
             </div>
         </div>
 

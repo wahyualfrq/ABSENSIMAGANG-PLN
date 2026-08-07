@@ -54,14 +54,15 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Admin & Monitoring Verification List
+    // Admin & Monitoring Verification List & Edit
     Route::get('/verifications', [AdminVerificationController::class, 'index'])->name('verifications.index');
+    Route::get('/verifications/{participant}/edit', [AdminVerificationController::class, 'edit'])->name('verifications.edit');
     Route::get('/verifications/{participant}', [AdminVerificationController::class, 'show'])->name('verifications.show');
-    Route::post('/verifications/{participant}', [AdminVerificationController::class, 'verify'])->name('verifications.verify')->middleware(\App\Http\Middleware\CheckRole::class.':admin');
+    Route::post('/verifications/{participant}', [AdminVerificationController::class, 'verify'])->name('verifications.verify');
 
     // Admin & Monitoring Leave Request List
     Route::get('/admin/leave-requests', [AdminLeaveRequestController::class, 'index'])->name('leave-requests.index');
-    Route::post('/admin/leave-requests/{leaveRequest}', [AdminLeaveRequestController::class, 'process'])->name('leave-requests.process')->middleware(\App\Http\Middleware\CheckRole::class.':admin');
+    Route::post('/admin/leave-requests/{leaveRequest}', [AdminLeaveRequestController::class, 'process'])->name('leave-requests.process');
 
     // Reports PDF & Excel
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
@@ -96,9 +97,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/settings', [MasterController::class, 'updateSettings'])->name('settings.update');
     });
 
-    // Alias routes
-    Route::get('/participants', [AdminVerificationController::class, 'index'])->name('participants.index');
+    // Data Peserta Magang & Participants routes
+    Route::get('/participants', [AdminVerificationController::class, 'participantsList'])->name('participants.index');
     Route::put('/participants/{participant}', [AdminVerificationController::class, 'update'])->name('participants.update');
     Route::delete('/participants/{participant}', [AdminVerificationController::class, 'destroy'])->name('participants.destroy');
-    Route::get('/attendances', [AdminVerificationController::class, 'index'])->name('attendances.index');
+    Route::get('/attendances', [AdminVerificationController::class, 'participantsList'])->name('attendances.index');
 });

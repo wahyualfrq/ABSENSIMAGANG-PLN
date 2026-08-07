@@ -6,8 +6,8 @@
         <!-- Dark Overlay & Subtle Blur -->
         <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
 
-        <!-- Centered Glassmorphism Login Card -->
-        <div class="relative z-10 w-full max-w-md bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/20 space-y-6 animate-in fade-in zoom-in-95 duration-300"
+        <!-- Centered Glassmorphism Login Card (Matches UI Wireframe Image Exactly) -->
+        <div class="relative z-10 w-full max-w-md bg-slate-900/40 backdrop-blur-md rounded-[28px] p-8 sm:p-10 shadow-2xl border border-white/20 space-y-6 animate-in fade-in zoom-in-95 duration-300"
              x-data="loginFormComponent()">
 
             <!-- Official PLN Logo Header (Center) -->
@@ -39,59 +39,32 @@
                 </div>
             @endif
 
-            <!-- Admin Login Form -->
-            <form method="POST" action="{{ route('login') }}" @submit="handleSubmit($event)" class="space-y-4" novalidate>
+            <!-- Admin Login Form (Clean White Pill Inputs matching wireframe image) -->
+            <form method="POST" action="{{ route('login') }}" @submit="handleSubmit($event)" class="space-y-4">
                 @csrf
 
-                <!-- Email Input Field with Left Icon -->
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-4.5 flex items-center pointer-events-none text-slate-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
-                        </svg>
-                    </div>
+                <!-- Email Input Field -->
+                <div>
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required
                         x-ref="emailInput"
                         @keydown.enter.prevent="$refs.passwordInput.focus()"
                         placeholder="Email ..."
-                        class="w-full py-3.5 sm:py-4 pl-12 pr-5 bg-white rounded-2xl text-slate-900 placeholder-slate-400 text-sm sm:text-base border transition-all duration-200 shadow-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A2E9]/50 focus:border-[#00A2E9] {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/50 text-rose-900' : 'border-transparent' }}">
+                        class="w-full py-4 px-6 bg-white rounded-2xl text-slate-900 placeholder-slate-400 text-sm sm:text-base border transition-all duration-200 shadow-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A2E9]/50 focus:border-[#00A2E9] {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/50 text-rose-900' : 'border-transparent' }}">
                 </div>
 
-                <!-- Password Input Field with Left Icon & Eye Show/Hide Toggle -->
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-4.5 flex items-center pointer-events-none text-slate-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                    </div>
-                    <input :type="showPassword ? 'text' : 'password'" id="password" name="password" required
+                <!-- Password Input Field -->
+                <div>
+                    <input type="password" id="password" name="password" required
                         x-ref="passwordInput"
                         placeholder="Password ..."
-                        class="w-full py-3.5 sm:py-4 pl-12 pr-12 bg-white rounded-2xl text-slate-900 placeholder-slate-400 text-sm sm:text-base border transition-all duration-200 shadow-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A2E9]/50 focus:border-[#00A2E9] {{ $errors->has('password') ? 'border-rose-400 bg-rose-50/50 text-rose-900' : 'border-transparent' }}">
-                    
-                    <!-- Show/Hide Password Eye Toggle Button -->
-                    <button type="button" @click="showPassword = !showPassword"
-                        class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition cursor-pointer focus:outline-none"
-                        aria-label="Toggle password visibility">
-                        <template x-if="!showPassword">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                            </svg>
-                        </template>
-                        <template x-if="showPassword">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.025 10.025 0 013.972-1.063c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21M3 3l18 18"/>
-                            </svg>
-                        </template>
-                    </button>
+                        class="w-full py-4 px-6 bg-white rounded-2xl text-slate-900 placeholder-slate-400 text-sm sm:text-base border transition-all duration-200 shadow-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A2E9]/50 focus:border-[#00A2E9] {{ $errors->has('password') ? 'border-rose-400 bg-rose-50/50 text-rose-900' : 'border-transparent' }}">
                 </div>
 
                 <!-- Full Width Primary Login Button -->
                 <div class="pt-2">
                     <button type="submit"
                         :disabled="isSubmitting"
-                        class="w-full py-3.5 sm:py-4 px-6 bg-[#00A2E9] hover:bg-[#0089C7] active:scale-[0.99] text-white font-extrabold rounded-2xl text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 disabled:opacity-75 disabled:cursor-not-allowed focus:ring-2 focus:ring-[#00A2E9] focus:outline-none">
+                        class="w-full py-4 px-6 bg-[#00A2E9] hover:bg-[#0089C7] active:scale-[0.99] text-white font-extrabold rounded-2xl text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 disabled:opacity-75 disabled:cursor-not-allowed focus:ring-2 focus:ring-[#00A2E9] focus:outline-none">
                         <template x-if="!isSubmitting">
                             <span>LOGIN</span>
                         </template>
@@ -112,11 +85,10 @@
 
     </div>
 
-    <!-- Frontend Logic for Login Component (Focus, Password Toggle & Loading) -->
+    <!-- Frontend Logic for Login Component (Auto-Focus, Enter Key Navigation & Loading State) -->
     <script>
         function loginFormComponent() {
             return {
-                showPassword: false,
                 isSubmitting: false,
 
                 init() {
