@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Services\DashboardService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -12,9 +13,10 @@ class DashboardController extends Controller
         protected DashboardService $dashboardService
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $metrics = $this->dashboardService->getDashboardMetrics();
+        $search = $request->query('search');
+        $metrics = $this->dashboardService->getDashboardMetrics($search);
         return view('dashboard.index', $metrics);
     }
 }

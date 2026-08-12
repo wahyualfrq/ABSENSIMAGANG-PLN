@@ -34,7 +34,7 @@
             <span class="text-xs font-bold text-slate-800" x-text="toastMessage"></span>
         </div>
 
-        <!-- 1. PAGE TITLE & 3 STATISTIC CARDS (MATCHING WIREFRAME IMAGE EXACTLY) -->
+        <!-- 1. PAGE TITLE & 3 STATISTIC CARDS (MATCHING ADMIN WIREFRAME EXACTLY) -->
         <div class="space-y-5">
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Data Konfirmasi Akun</h1>
 
@@ -80,9 +80,9 @@
                 </div>
             </div>
 
-            <!-- 2. CONTROL BAR BELOW CARDS: SEARCH INPUT (LEFT) + STATUS DROPDOWN (NEXT TO IT ON LEFT) -->
+            <!-- 2. CONTROL BAR BELOW CARDS: SEARCH INPUT + STATUS DROPDOWN -->
             <form method="GET" action="{{ route('verifications.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <!-- Search Input Box -->
+                <!-- Search Input Box (Search ...) -->
                 <div class="relative w-full sm:w-72">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,19 +90,19 @@
                         </svg>
                     </div>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Search ..."
-                        class="w-full py-2.5 pl-10 pr-4 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs">
+                        class="w-full py-2.5 pl-10 pr-4 bg-white border border-slate-300/80 rounded-2xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs">
                 </div>
 
-                <!-- Status Filter Dropdown (Rounded pill border style matching user wireframe image) -->
+                <!-- Status Filter Dropdown (Semua status, Menunggu Validasi, Divalidasi, Ditolak) -->
                 <div class="relative w-full sm:w-52">
                     <select name="status" onchange="this.form.submit()"
-                        class="w-full py-2.5 pl-4 pr-10 bg-white border-2 border-[#00A2E9] rounded-2xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs appearance-none cursor-pointer">
+                        class="w-full py-2.5 pl-4 pr-10 bg-white border border-slate-300/80 rounded-2xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs appearance-none cursor-pointer">
                         <option value="all" {{ request('status', 'all') === 'all' ? 'selected' : '' }}>Semua status</option>
                         <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Menunggu Validasi</option>
                         <option value="verified" {{ request('status') === 'verified' ? 'selected' : '' }}>Divalidasi</option>
                         <option value="rejected" {{ request('status') === 'rejected' ? 'selected' : '' }}>Ditolak</option>
                     </select>
-                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#00A2E9]">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-600">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
                         </svg>
@@ -110,14 +110,14 @@
                 </div>
 
                 @if(request('search') || (request('status') && request('status') !== 'all'))
-                    <a href="{{ route('verifications.index') }}" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition text-center shrink-0">
+                    <a href="{{ route('verifications.index') }}" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-2xl transition text-center shrink-0">
                         Reset Filter
                     </a>
                 @endif
             </form>
         </div>
 
-        <!-- 3. TABLE CONTAINER CARD (DESIGN SYSTEM GREY CARD MATCHING DASHBOARD ADMIN WIREFRAME) -->
+        <!-- 3. TABLE CONTAINER CARD (GREY CARD CONTAINER MATCHING ADMIN WIREFRAME) -->
         <div class="bg-[#CDD1D6] border border-slate-300/60 rounded-3xl p-5 sm:p-6 shadow-2xs space-y-6">
             <!-- Responsive Table Wrapper -->
             <div class="overflow-x-auto">
@@ -127,9 +127,11 @@
                         <tr class="text-xs font-extrabold text-slate-900 border-b border-slate-400/50 pb-2">
                             <th class="py-3.5 px-3 w-64">Peserta</th>
                             <th class="py-3.5 px-3 w-64">Universitas</th>
-                            <th class="py-3.5 px-3 w-52">Program Studi</th>
+                            <th class="py-3.5 px-3 w-52">Prodi</th>
                             <th class="py-3.5 px-3 w-40">Status</th>
-                            <th class="py-3.5 px-3 text-right w-24">Aksi</th>
+                            @if(!auth()->user()?->isMonitoring())
+                                <th class="py-3.5 px-3 text-right w-24">Aksi</th>
+                            @endif
                         </tr>
                     </thead>
 
@@ -194,32 +196,34 @@
                                         @endif
                                     </td>
 
-                                    <!-- Column Aksi: Edit (Pencil Logo Icon) -> Opens Edit Page & Delete (Trash Logo Icon) -->
-                                    <td class="py-3.5 px-3 text-right whitespace-nowrap">
-                                        <div class="flex items-center justify-end space-x-2">
-                                            <!-- ✏️ Edit Page Button (Navigates to Edit Page) -->
-                                            <a href="{{ route('verifications.edit', $p->id) }}"
-                                                class="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:text-[#00A2E9] hover:border-[#00A2E9] transition shadow-2xs cursor-pointer flex items-center justify-center" title="Edit Data Peserta">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                                                </svg>
-                                            </a>
+                                    <!-- Column Aksi: Edit & Delete (Shown for Admin Role) -->
+                                    @if(!auth()->user()?->isMonitoring())
+                                        <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                            <div class="flex items-center justify-end space-x-2">
+                                                <!-- ✏️ Edit Button -->
+                                                <a href="{{ route('verifications.edit', $p->id) }}"
+                                                    class="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:text-[#00A2E9] hover:border-[#00A2E9] transition shadow-2xs cursor-pointer flex items-center justify-center" title="Edit Data Peserta">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                                                    </svg>
+                                                </a>
 
-                                            <!-- 🗑 Delete / Trash Icon Logo Button -->
-                                            <button type="button" @click='openDeleteModal({{ $itemJson }})'
-                                                class="p-2 rounded-xl bg-white border border-slate-300 text-rose-600 hover:bg-rose-50 hover:border-rose-400 transition shadow-2xs cursor-pointer flex items-center justify-center" title="Hapus Peserta">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </td>
+                                                <!-- 🗑 Delete Button -->
+                                                <button type="button" @click='openDeleteModal({{ $itemJson }})'
+                                                    class="p-2 rounded-xl bg-white border border-slate-300 text-rose-600 hover:bg-rose-50 hover:border-rose-400 transition shadow-2xs cursor-pointer flex items-center justify-center" title="Hapus Peserta">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    @endif
                                 </tr>
                             @endforeach
                         @else
                             <!-- Empty State: Belum ada peserta -->
                             <tr>
-                                <td colspan="5" class="py-12 text-center text-slate-600 font-medium">
+                                <td colspan="{{ auth()->user()?->isMonitoring() ? 4 : 5 }}" class="py-12 text-center text-slate-600 font-medium">
                                     <div class="flex flex-col items-center justify-center space-y-2">
                                         <svg class="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -282,46 +286,48 @@
             @endif
         </div>
 
-        <!-- DELETE CONFIRMATION MODAL -->
-        <div x-show="deleteModalOpen"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 scale-95"
-            x-transition:enter-end="opacity-100 scale-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95"
-            class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4"
-            style="display: none;"
-            @click="deleteModalOpen = false">
+        <!-- DELETE CONFIRMATION MODAL (SHOWN ONLY FOR ADMIN) -->
+        @if(!auth()->user()?->isMonitoring())
+            <div x-show="deleteModalOpen"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+                style="display: none;"
+                @click="deleteModalOpen = false">
 
-            <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl text-center space-y-6 relative border border-slate-100" @click.stop>
-                <template x-if="selectedItem">
-                    <div class="space-y-6">
-                        <div class="space-y-2">
-                            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Hapus Data Konfirmasi Pengajuan Akun ?</h2>
-                            <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
-                                Data <span class="font-bold text-slate-800" x-text="selectedItem.name"></span> akan dihapus permanen dari sistem.
-                            </p>
+                <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl text-center space-y-6 relative border border-slate-100" @click.stop>
+                    <template x-if="selectedItem">
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Hapus Data Konfirmasi Pengajuan Akun ?</h2>
+                                <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
+                                    Data <span class="font-bold text-slate-800" x-text="selectedItem.name"></span> akan dihapus permanen dari sistem.
+                                </p>
+                            </div>
+
+                            <form method="POST" :action="'/participants/' + selectedItem.id" class="flex items-center justify-center space-x-3 pt-2">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="button" @click="deleteModalOpen = false"
+                                    class="px-6 py-2.5 rounded-2xl bg-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-300 transition cursor-pointer">
+                                    Batal
+                                </button>
+                                
+                                <button type="submit"
+                                    class="px-6 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer shadow-sm">
+                                    Ya, Hapus
+                                </button>
+                            </form>
                         </div>
-
-                        <form method="POST" :action="'/participants/' + selectedItem.id" class="flex items-center justify-center space-x-3 pt-2">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="button" @click="deleteModalOpen = false"
-                                class="px-6 py-2.5 rounded-2xl bg-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-300 transition cursor-pointer">
-                                Batal
-                            </button>
-                            
-                            <button type="submit"
-                                class="px-6 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer shadow-sm">
-                                Ya, Hapus
-                            </button>
-                        </form>
-                    </div>
-                </template>
+                    </template>
+                </div>
             </div>
-        </div>
+        @endif
 
     </div>
 </x-app-layout>

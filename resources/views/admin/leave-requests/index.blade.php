@@ -272,7 +272,7 @@
             <div x-show="filteredItems.length === 0" class="bg-white border border-slate-200/90 rounded-3xl p-12 text-center space-y-4 shadow-xs">
                 <div class="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 mx-auto">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                 </div>
                 <div class="space-y-1">
@@ -430,7 +430,7 @@
                                         <template x-if="!selectedItem?.attachment_path">
                                             <div class="text-center p-6 space-y-2">
                                                 <svg class="w-10 h-10 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                                 </svg>
                                                 <p class="text-xs font-bold text-slate-400">Peserta tidak mengunggah file lampiran.</p>
                                             </div>
@@ -490,38 +490,42 @@
                                 </div>
                             </div>
 
-                            <!-- 5. Catatan Admin Textarea -->
-                            <div class="space-y-1.5 pt-1">
-                                <label class="block text-xs font-bold text-slate-700">Catatan admin (Opsional)</label>
-                                <textarea x-model="adminNote" rows="3" placeholder="Tuliskan catatan untuk peserta..."
-                                    class="w-full p-3.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs resize-none"></textarea>
-                            </div>
+                            <!-- 5. Catatan Admin Textarea (Hidden for Monitoring Role - Read Only) -->
+                            @if(!auth()->user()?->isMonitoring())
+                                <div class="space-y-1.5 pt-1">
+                                    <label class="block text-xs font-bold text-slate-700">Catatan admin (Opsional)</label>
+                                    <textarea x-model="adminNote" rows="3" placeholder="Tuliskan catatan untuk peserta..."
+                                        class="w-full p-3.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs resize-none"></textarea>
+                                </div>
+                            @endif
                         </div>
                     </template>
                 </div>
 
-                <!-- 6. Action Buttons: TERIMA (Green) & TOLAK (Red) -->
-                <div class="pt-6 border-t border-slate-100 flex items-center space-x-3">
-                    <button type="button"
-                        @click="submitDecision('approve')"
-                        :disabled="isSubmitting"
-                        class="flex-1 py-3.5 px-4 bg-[#38A169] hover:bg-emerald-600 active:scale-[0.99] text-white font-extrabold rounded-2xl text-xs tracking-wider shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2">
-                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>TERIMA</span>
-                    </button>
+                <!-- 6. Action Buttons: TERIMA (Green) & TOLAK (Red) (Hidden for Monitoring Role - Read Only) -->
+                @if(!auth()->user()?->isMonitoring())
+                    <div class="pt-6 border-t border-slate-100 flex items-center space-x-3">
+                        <button type="button"
+                            @click="submitDecision('approve')"
+                            :disabled="isSubmitting"
+                            class="flex-1 py-3.5 px-4 bg-[#38A169] hover:bg-emerald-600 active:scale-[0.99] text-white font-extrabold rounded-2xl text-xs tracking-wider shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2">
+                            <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>TERIMA</span>
+                        </button>
 
-                    <button type="button"
-                        @click="submitDecision('reject')"
-                        :disabled="isSubmitting"
-                        class="flex-1 py-3.5 px-4 bg-[#E53E3E] hover:bg-rose-600 active:scale-[0.99] text-white font-extrabold rounded-2xl text-xs tracking-wider shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2">
-                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                        <span>TOLAK</span>
-                    </button>
-                </div>
+                        <button type="button"
+                            @click="submitDecision('reject')"
+                            :disabled="isSubmitting"
+                            class="flex-1 py-3.5 px-4 bg-[#E53E3E] hover:bg-rose-600 active:scale-[0.99] text-white font-extrabold rounded-2xl text-xs tracking-wider shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2">
+                            <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                            <span>TOLAK</span>
+                        </button>
+                    </div>
+                @endif
             </div>
         </div>
 

@@ -1,13 +1,26 @@
 <header class="bg-[#9BA0A6] py-3.5 px-4 sm:px-6 lg:px-8 flex items-center justify-between font-sans shadow-xs">
-    <!-- Left Section: Mobile Drawer Toggle -->
+    <!-- Left Section: Mobile Drawer Toggle & Search Bar (Matching Wireframe Image Exactly) -->
     <div class="flex items-center space-x-3 flex-1 max-w-md">
         <!-- Mobile Drawer Hamburger Toggle -->
         <button type="button" @click="sidebarOpen = true"
-            class="lg:hidden p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:text-slate-900 focus:outline-none cursor-pointer shadow-2xs">
+            class="lg:hidden p-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:text-slate-900 focus:outline-none cursor-pointer shadow-2xs"
+            aria-label="Buka Menu Sidebar">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </button>
+
+        <!-- Search Bar Component (Search ...) -->
+        <form method="GET" action="{{ route('dashboard') }}" class="w-full relative flex items-center">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search ..."
+                aria-label="Pencarian Data Peserta"
+                class="w-full py-2.5 pl-10 pr-4 bg-white border border-slate-300/90 rounded-2xl text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pln-blue focus:bg-white transition-all shadow-2xs">
+        </form>
     </div>
 
     <!-- Right Section: Notification & Admin Profile Dropdown -->
@@ -95,7 +108,8 @@
             <button type="button"
                 @click="profileOpen = !profileOpen"
                 @click.away="profileOpen = false"
-                class="flex items-center space-x-2 bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-2xs hover:bg-slate-50 transition cursor-pointer focus:outline-none">
+                class="flex items-center space-x-2 bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-2xs hover:bg-slate-50 transition cursor-pointer focus:outline-none"
+                aria-label="Menu Pengguna Administrator">
                 <div class="w-6 h-6 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-700 font-bold shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>

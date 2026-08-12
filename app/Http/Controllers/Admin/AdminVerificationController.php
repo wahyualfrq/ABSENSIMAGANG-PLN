@@ -17,17 +17,17 @@ class AdminVerificationController extends Controller
 
     public function index(Request $request): View
     {
-        $status = $request->query('status');
+        $status = $request->query('status', 'all');
         $search = $request->query('search');
 
-        // Query Database Peserta Magang
+        // Query Database Peserta Magang untuk Konfirmasi Akun
         $query = Participant::with(['university', 'division', 'location', 'faceEnrollment']);
 
-        // Filter Status Dropdown
+        // Filter Status Dropdown (all, pending, verified, rejected)
         if ($status && $status !== 'all') {
             if ($status === 'pending') {
                 $query->where('status', 'pending');
-            } elseif ($status === 'verified') {
+            } elseif ($status === 'verified' || $status === 'active') {
                 $query->whereIn('status', ['verified', 'active']);
             } elseif ($status === 'rejected') {
                 $query->where('status', 'rejected');
@@ -54,20 +54,13 @@ class AdminVerificationController extends Controller
         $pendingCount = Participant::where('status', 'pending')->count();
         $rejectedCount = Participant::where('status', 'rejected')->count();
 
-        $divisions = \App\Models\Division::orderBy('name')->get();
-        $locations = \App\Models\Location::orderBy('name')->get();
-        $universities = \App\Models\University::orderBy('name')->get();
-
         return view('admin.verifications.index', compact(
             'participants',
             'status',
             'search',
             'validatedCount',
             'pendingCount',
-            'rejectedCount',
-            'divisions',
-            'locations',
-            'universities'
+            'rejectedCount'
         ));
     }
 
@@ -103,10 +96,11 @@ class AdminVerificationController extends Controller
             $query->where('division_id', $divisionId);
         }
 
-        // Search Input (Name, University Name, Study Program, Division Name)
+        // Search Input (Name, NIK, University Name, Study Program, Division Name)
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('nik', 'like', "%{$search}%")
                   ->orWhere('study_program', 'like', "%{$search}%")
                   ->orWhereHas('university', function ($u) use ($search) {
                       $u->where('name', 'like', "%{$search}%");
@@ -158,8 +152,12 @@ class AdminVerificationController extends Controller
         return view('admin.verifications.show', compact('participant'));
     }
 
-    public function edit(Participant $participant): View
+    public function edit(Participant $participant): View|RedirectResponse
     {
+        if (auth()->user()?->isMonitoring()) {
+            return redirect()->route('verifications.index')->with('error', 'Role Monitoring hanya memiliki akses baca (Read-Only).');
+        }
+
         $participant->load(['university', 'division', 'location', 'faceEnrollment']);
         $divisions = \App\Models\Division::orderBy('name')->get();
         $locations = \App\Models\Location::orderBy('name')->get();
@@ -170,6 +168,10 @@ class AdminVerificationController extends Controller
 
     public function verify(Request $request, Participant $participant): RedirectResponse
     {
+        if (auth()->user()?->isMonitoring()) {
+            return back()->with('error', 'Role Monitoring tidak diizinkan mengubah data (Read-Only).');
+        }
+
         $action = $request->input('action', 'approve');
 
         if ($action === 'approve') {
@@ -186,6 +188,10 @@ class AdminVerificationController extends Controller
 
     public function update(Request $request, Participant $participant): RedirectResponse
     {
+        if (auth()->user()?->isMonitoring()) {
+            return back()->with('error', 'Role Monitoring tidak diizinkan mengubah data (Read-Only).');
+        }
+
         $validated = $request->validate([
             'nik' => 'required|string|max:30',
             'name' => 'required|string|max:255',
@@ -223,6 +229,10 @@ class AdminVerificationController extends Controller
 
     public function destroy(Participant $participant): RedirectResponse
     {
+        if (auth()->user()?->isMonitoring()) {
+            return back()->with('error', 'Role Monitoring tidak diizinkan menghapus data (Read-Only).');
+        }
+
         $participant->delete();
         return back()->with('success', 'Peserta berhasil dihapus.');
     }

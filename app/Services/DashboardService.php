@@ -8,7 +8,7 @@ use App\Models\Participant;
 
 class DashboardService
 {
-    public function getDashboardMetrics(): array
+    public function getDashboardMetrics(?string $search = null): array
     {
         $today = now()->toDateString();
         $activeCount = Participant::active()->count();
@@ -18,13 +18,22 @@ class DashboardService
         $todayWfh = Attendance::today()->wfh()->count();
         $todayLeave = LeaveRequest::whereDate('request_date', $today)->count();
 
-        // 1. Peserta yang belum Absen
+        // 1. Peserta yang belum Absen (Search Filterable)
         $attendedParticipantIds = Attendance::today()->pluck('participant_id')->toArray();
-        $unabsentParticipants = Participant::active()
+        $unabsentQuery = Participant::active()
             ->whereNotIn('id', $attendedParticipantIds)
-            ->with('division')
-            ->take(5)
-            ->get();
+            ->with('division');
+
+        if (!empty($search)) {
+            $unabsentQuery->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhereHas('division', function ($d) use ($search) {
+                      $d->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        $unabsentParticipants = $unabsentQuery->take(10)->get();
 
         // 2. Earliest & Latest Check-in
         $earliestCheckin = Attendance::today()
@@ -44,7 +53,7 @@ class DashboardService
             ->whereNotNull('check_in_time')
             ->pluck('check_in_time');
 
-        $avgTimeFormatted = '07.40';
+        $avgTimeFormatted = '-';
         if ($todayAttendancesTimes->isNotEmpty()) {
             $totalSeconds = 0;
             foreach ($todayAttendancesTimes as $timeStr) {
@@ -65,10 +74,19 @@ class DashboardService
             : '0%';
 
         // 5. Riwayat Absen Hari Ini (Database Pagination 10 Items per Page)
-        $recentAttendances = Attendance::today()
-            ->with(['participant.university', 'participant.division', 'participant.faceEnrollment'])
-            ->latest()
-            ->paginate(10);
+        $recentQuery = Attendance::today()
+            ->with(['participant.university', 'participant.division', 'participant.faceEnrollment']);
+
+        if (!empty($search)) {
+            $recentQuery->whereHas('participant', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhereHas('division', function ($d) use ($search) {
+                      $d->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        $recentAttendances = $recentQuery->latest()->paginate(10)->withQueryString();
 
         return [
             'total_participants'     => $totalParticipants,
@@ -84,6 +102,7 @@ class DashboardService
             'avg_checkin_time'       => $avgTimeFormatted,
             'attendance_rate'        => $attendanceRate,
             'recent_attendances'     => $recentAttendances,
+            'search'                 => $search,
         ];
     }
 }

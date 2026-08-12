@@ -26,6 +26,10 @@ class AdminLeaveRequestController extends Controller
 
     public function process(LeaveRequestApprovalRequest $request, LeaveRequest $leaveRequest): RedirectResponse
     {
+        if (auth()->user()?->isMonitoring()) {
+            return back()->with('error', 'Role Monitoring tidak diizinkan mengubah data (Read-Only).');
+        }
+
         if ($request->input('action') === 'approve') {
             $this->leaveService->approve($leaveRequest);
             return back()->with('success', 'Pengajuan izin/sakit berhasil disetujui.');
