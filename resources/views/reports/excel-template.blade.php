@@ -2,258 +2,201 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Peserta Magang PLN UID S2JB</title>
+    <title>Laporan Peserta Magang PLN</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 11px;
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 11pt;
             color: #1e293b;
-            background-color: #ffffff;
             margin: 0;
             padding: 10px;
         }
 
-        /* Top Banner Table Header */
-        .banner-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-        }
-        .banner-left {
-            background-color: #ffffff;
-            vertical-align: middle;
-            padding: 10px;
-        }
-        .banner-center {
-            background-color: #00478F;
-            color: #ffffff;
-            vertical-align: middle;
-            padding: 12px 20px;
+        .title-main {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #003B65;
             text-align: center;
         }
-        .banner-right {
-            background-color: #00366F;
-            color: #ffffff;
-            vertical-align: middle;
-            padding: 12px 15px;
-            font-size: 10px;
-            line-height: 1.5;
+        .title-sub {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #003B65;
+            text-align: center;
         }
 
-        .title-company {
-            font-size: 18px;
+        /* Meta Information Table */
+        .meta-table {
+            margin-bottom: 12px;
+            font-size: 11pt;
             font-weight: bold;
-            color: #00478F;
-        }
-        .subtitle-company {
-            font-size: 12px;
-            font-weight: bold;
-            color: #1e293b;
-        }
-        .address-company {
-            font-size: 10px;
-            color: #64748b;
         }
 
-        /* Ringkasan Summary Box */
-        .ringkasan-box {
-            width: 100%;
-            border: 1.5px solid #00478F;
-            background-color: #F8FAFC;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            border-collapse: collapse;
-        }
-        .ringkasan-header {
-            background-color: #00478F;
-            color: #ffffff;
-            font-weight: bold;
-            font-size: 11px;
-            padding: 6px 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .ringkasan-body {
-            padding: 12px 16px;
-        }
-        .metric-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .metric-table td {
-            padding: 6px 10px;
-            font-size: 11px;
-            vertical-align: middle;
-        }
-
-        /* Main Data Table */
+        /* Data Table */
         .excel-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
         }
         .excel-table th {
-            background-color: #00478F;
+            background-color: #003B65;
             color: #ffffff;
             font-weight: bold;
-            font-size: 11px;
-            padding: 10px 8px;
-            border: 1px solid #00366F;
+            font-size: 11pt;
+            padding: 8px;
+            border: 1px solid #002D4E;
             text-align: center;
             vertical-align: middle;
         }
         .excel-table td {
-            padding: 8px;
+            padding: 7px 8px;
             border: 1px solid #cbd5e1;
-            font-size: 11px;
+            font-size: 11pt;
             vertical-align: middle;
-        }
-        .excel-table tr:nth-child(even) {
-            background-color: #F8FAFC;
         }
 
         /* Status Pills */
-        .badge-status {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-weight: bold;
-            font-size: 10.5px;
-        }
-        .badge-active {
-            background-color: #E6F4EA;
+        .status-active {
             color: #16A34A;
-            border: 1px solid #BBF7D0;
+            font-weight: bold;
+            background-color: #E6F4EA;
         }
-        .badge-finished {
-            background-color: #F1F5F9;
-            color: #475569;
-            border: 1px solid #CBD5E1;
+        .status-finished {
+            color: #4338CA;
+            font-weight: bold;
+            background-color: #E0E7FF;
         }
 
-        .text-green { color: #16A34A; font-weight: bold; }
-        .text-orange { color: #D97706; font-weight: bold; }
-        .text-red { color: #DC2626; font-weight: bold; }
+        .text-center { text-align: center; }
+        .text-red { color: #D93025; font-weight: bold; }
 
-        /* Footer Note Box */
-        .footer-box {
-            width: 100%;
-            border: 1px solid #cbd5e1;
-            background-color: #F1F5F9;
-            border-radius: 8px;
-            padding: 10px 15px;
-            margin-top: 15px;
+        /* Summary Footer Table */
+        .summary-table {
+            width: 60%;
             border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .summary-table th {
+            background-color: #E2E8F0;
+            color: #1E293B;
+            font-weight: bold;
+            font-size: 10.5pt;
+            padding: 6px;
+            border: 1px solid #CBD5E1;
+            text-align: center;
+        }
+        .summary-table td {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #003B65;
+            padding: 8px;
+            border: 1px solid #CBD5E1;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Banner PLN Excel -->
-    <table class="banner-table">
+    <!-- Header Title Section -->
+    <table>
         <tr>
-            <td class="banner-left" style="width: 50%;">
-                <div class="title-company">PT PLN (PERSERO) UID S2JB</div>
-                <div class="subtitle-company">Sistem Informasi Absensi Peserta Magang</div>
-                <div class="address-company">Jl. Jenderal Sudirman No. 123, Palembang, Sumatera Selatan</div>
-            </td>
-            <td class="banner-center" style="width: 32%;">
-                <div style="font-size: 16px; font-weight: bold; text-transform: uppercase;">LAPORAN PESERTA MAGANG</div>
-                <div style="font-size: 10px; margin-top: 3px;">Periode Magang: {{ $periodeText }}</div>
-            </td>
-            <td class="banner-right" style="width: 18%;">
-                📅 <strong>Tanggal Cetak:</strong> {{ $printedDate }}<br>
-                🕒 <strong>Jam Cetak:</strong> {{ $printedTime }}
-            </td>
+            <td colspan="2" style="font-size: 16pt; font-weight: bold; color: #003B65;">⚡ PLN</td>
+            <td colspan="7" class="title-main">LAPORAN PESERTA MAGANG PLN</td>
+            <td colspan="2" style="text-align: right; font-size: 9pt;">Dicetak oleh : Admin</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="font-size: 10pt; font-weight: bold; color: #475569;">PT PLN (Persero) UID S2JB</td>
+            <td colspan="7" class="title-sub">PT PLN (Persero) UID S2JB</td>
+            <td colspan="2" style="text-align: right; font-size: 9pt;">Tanggal Cetak : {{ $printedDate }} {{ $printedTime }}</td>
         </tr>
     </table>
 
-    <!-- Section Ringkasan Card Box -->
-    <table class="ringkasan-box">
+    <br>
+
+    <!-- Meta Information -->
+    <table class="meta-table">
         <tr>
-            <td class="ringkasan-header" colspan="3">RINGKASAN</td>
+            <td style="font-weight: bold;">Total Peserta</td>
+            <td>: {{ count($records) }} peserta</td>
         </tr>
         <tr>
-            <td class="ringkasan-body" colspan="3">
-                <table class="metric-table">
-                    <tr>
-                        <td style="width: 33%;">
-                            👥 <strong>Total Peserta</strong> : <strong>{{ $totalParticipants }} Orang</strong>
-                        </td>
-                        <td style="width: 33%;">
-                            🎓 <strong>Peserta Selesai</strong> : <strong>{{ $finishedParticipants }} Orang</strong>
-                        </td>
-                        <td style="width: 34%;">
-                            📅 <strong>Total Hari Kerja</strong> : <strong>{{ $totalWorkingDays }} Hari</strong>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            👤 <strong>Peserta Aktif</strong> : <strong>{{ $activeParticipants }} Orang</strong>
-                        </td>
-                        <td>
-                            📊 <strong>Tingkat Kehadiran</strong> : <strong>{{ $attendancePercentage }}%</strong>
-                        </td>
-                        <td></td>
-                    </tr>
-                </table>
-            </td>
+            <td style="font-weight: bold;">Periode</td>
+            <td>: {{ $periodeText }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: bold;">Dicetak</td>
+            <td>: {{ $printedDate }}, {{ $printedTime }} WIB</td>
         </tr>
     </table>
 
-    <!-- Table Rekap Peserta -->
+    <br>
+
+    <!-- Main Data Table -->
     <table class="excel-table">
         <thead>
             <tr>
-                <th style="width: 40px;">No.</th>
-                <th>Nama</th>
-                <th>Instansi</th>
-                <th>Divisi</th>
-                <th>Mentor</th>
-                <th>Periode Magang</th>
-                <th style="width: 90px;">Hadir (Hari)</th>
-                <th style="width: 80px;">Izin (Hari)</th>
-                <th style="width: 80px;">Sakit (Hari)</th>
-                <th style="width: 80px;">Alpa (Hari)</th>
-                <th style="width: 100px;">Status</th>
+                <th style="width: 40px;">No</th>
+                <th style="width: 180px;">Nama</th>
+                <th style="width: 260px;">Instansi / Universitas</th>
+                <th style="width: 140px;">Divisi</th>
+                <th style="width: 160px;">Mentor</th>
+                <th style="width: 180px;">Periode</th>
+                <th style="width: 60px;">Hadir</th>
+                <th style="width: 60px;">Izin</th>
+                <th style="width: 60px;">Sakit</th>
+                <th style="width: 60px;">Alpa</th>
+                <th style="width: 90px;">Status</th>
             </tr>
         </thead>
         <tbody>
+            @php
+                $grandHadir = 0;
+                $grandIzin = 0;
+                $grandSakit = 0;
+                $grandAlpa = 0;
+            @endphp
             @forelse ($records as $index => $p)
                 @php
-                    $hadirCount = $p->attendances->whereIn('type', ['hadir', 'wfh'])->count();
-                    $izinCount = $p->leaveRequests->where('request_type', 'izin')->where('status', 'approved')->count();
-                    $sakitCount = $p->leaveRequests->where('request_type', 'sakit')->where('status', 'approved')->count();
-                    $alpaCount = $p->attendances->where('status', 'alpa')->count();
+                    $hadirCount = isset($p->hadir_count) ? $p->hadir_count : ($p->attendances ? $p->attendances->whereIn('type', ['hadir', 'wfh'])->count() : 0);
+                    $izinCount = isset($p->izin_count) ? $p->izin_count : ($p->leaveRequests ? $p->leaveRequests->where('request_type', 'izin')->count() : 0);
+                    $sakitCount = isset($p->sakit_count) ? $p->sakit_count : ($p->leaveRequests ? $p->leaveRequests->where('request_type', 'sakit')->count() : 0);
+                    $alpaCount = isset($p->alpa_count) ? $p->alpa_count : ($p->attendances ? $p->attendances->where('status', 'alpa')->count() : 0);
 
-                    $startFormatted = $p->start_date ? $p->start_date->translatedFormat('j F') : '-';
-                    $endFormatted = $p->end_date ? $p->end_date->translatedFormat('j F Y') : '-';
-                    $periodeDisplay = $startFormatted . ' - ' . $endFormatted;
+                    $grandHadir += $hadirCount;
+                    $grandIzin += $izinCount;
+                    $grandSakit += $sakitCount;
+                    $grandAlpa += $alpaCount;
 
-                    $isFinished = (strtolower($p->status) === 'finished') || ($p->end_date && now()->gte($p->end_date));
+                    $uniName = is_object($p->university) ? $p->university->name : (is_string($p->university) ? $p->university : '-');
+                    $divName = is_object($p->division) ? $p->division->name : (is_string($p->division) ? $p->division : '-');
+                    $mentorName = $p->mentor_name ?? '-';
+
+                    $periodeDisplay = $p->date_range ?? (($p->start_date ? date('j F', strtotime($p->start_date)) : '') . ' - ' . ($p->end_date ? date('j F Y', strtotime($p->end_date)) : ''));
+                    $isFinished = (strtolower($p->status) === 'finished');
                 @endphp
                 <tr>
-                    <td style="text-align: center; font-weight: bold;">{{ $index + 1 }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $index + 1 }}</td>
                     <td style="font-weight: bold;">{{ $p->name }}</td>
-                    <td>{{ $p->university->name ?? '-' }}</td>
-                    <td>{{ $p->division->name ?? '-' }}</td>
-                    <td>{{ $p->mentor_name ?? '-' }}</td>
-                    <td style="text-align: center;">{{ $periodeDisplay }}</td>
-                    <td style="text-align: center;" class="text-green">{{ $hadirCount }}</td>
-                    <td style="text-align: center;" class="text-orange">{{ $izinCount }}</td>
-                    <td style="text-align: center;" class="text-orange">{{ $sakitCount }}</td>
-                    <td style="text-align: center;" class="text-red">{{ $alpaCount }}</td>
-                    <td style="text-align: center;">
+                    <td>{{ $uniName }}</td>
+                    <td>{{ $divName }}</td>
+                    <td>{{ $mentorName }}</td>
+                    <td class="text-center">{{ $periodeDisplay }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $hadirCount }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $izinCount }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $sakitCount }}</td>
+                    <td class="text-center {{ $alpaCount > 0 ? 'text-red' : '' }}">{{ $alpaCount }}</td>
+                    <td class="text-center">
                         @if ($isFinished)
-                            <span class="badge-status badge-finished">● Selesai</span>
+                            <span class="status-finished">Selesai</span>
                         @else
-                            <span class="badge-status badge-active">● Aktif</span>
+                            <span class="status-active">Aktif</span>
                         @endif
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="11" style="text-align: center; padding: 20px; color: #94a3b8;">
+                    <td colspan="11" class="text-center" style="padding: 15px; color: #94a3b8;">
                         Tidak ada data peserta magang yang ditemukan.
                     </td>
                 </tr>
@@ -261,18 +204,35 @@
         </tbody>
     </table>
 
-    <!-- Footer Note Box -->
-    <table class="footer-box">
+    <br>
+
+    <!-- Ringkasan Kehadiran Table -->
+    <table>
         <tr>
-            <td style="width: 70%; font-size: 10px; color: #475569;">
-                📄 <strong>Catatan:</strong><br>
-                Data pada laporan ini bersumber dari sistem informasi absensi peserta magang PLN S2JB.
-            </td>
-            <td style="width: 30%; text-align: right; font-size: 10px; color: #475569;">
-                <strong>Dicetak oleh:</strong><br>
-                {{ $printedBy }}
+            <td colspan="5" style="font-size: 11pt; font-weight: bold; color: #003B65; background-color: #E2E8F0; padding: 5px;">
+                RINGKASAN KEHADIRAN
             </td>
         </tr>
+    </table>
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>Total Peserta</th>
+                <th>Total Hadir</th>
+                <th>Total Izin</th>
+                <th>Total Sakit</th>
+                <th>Total Alpa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ count($records) }}</td>
+                <td>{{ $grandHadir }}</td>
+                <td>{{ $grandIzin }}</td>
+                <td>{{ $grandSakit }}</td>
+                <td>{{ $grandAlpa }}</td>
+            </tr>
+        </tbody>
     </table>
 
 </body>

@@ -2,125 +2,109 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Peserta Magang PLN UID S2JB</title>
+    <title>Laporan Peserta Magang PLN</title>
     <style>
         @page {
-            margin: 18px 25px 25px 25px;
+            margin: 20px 25px 30px 25px;
         }
         body {
             font-family: 'Helvetica', 'Arial', sans-serif;
-            font-size: 9px;
+            font-size: 8.5pt;
             color: #1e293b;
             margin: 0;
             padding: 0;
-        }
-
-        /* Top & Bottom Accent Stripes */
-        .corner-accent-top {
-            position: absolute;
-            top: -18px;
-            right: -25px;
-            width: 120px;
-            height: 25px;
-        }
-        .corner-accent-bottom {
-            position: absolute;
-            bottom: -25px;
-            right: -25px;
-            width: 120px;
-            height: 25px;
         }
 
         /* Kop Header Table */
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .header-left {
-            width: 70%;
-            vertical-align: middle;
-        }
-        .header-right {
             width: 30%;
             vertical-align: middle;
+        }
+        .header-center {
+            width: 45%;
+            vertical-align: middle;
+            text-align: center;
+        }
+        .header-right {
+            width: 25%;
+            vertical-align: middle;
             text-align: right;
-            font-size: 8px;
+            font-size: 8pt;
             color: #334155;
             line-height: 1.4;
         }
         .company-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #00478F;
+            font-size: 14pt;
+            font-weight: 900;
+            color: #003B65;
             letter-spacing: -0.2px;
         }
         .company-subtitle {
-            font-size: 10px;
+            font-size: 8.5pt;
             font-weight: bold;
-            color: #1e293b;
+            color: #475569;
             margin-top: 1px;
         }
-        .company-address {
-            font-size: 8px;
-            color: #64748b;
-            margin-top: 1px;
+        .report-main-title {
+            font-size: 13pt;
+            font-weight: 900;
+            color: #003B65;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .header-divider {
+        .report-sub-title {
+            font-size: 9.5pt;
+            font-weight: bold;
+            color: #003B65;
+            margin-top: 2px;
+        }
+        .header-line {
             width: 100%;
-            height: 2px;
-            background-color: #00478F;
+            height: 1.5px;
+            background-color: #003B65;
             margin-bottom: 12px;
         }
 
-        /* Report Title Section */
-        .title-section {
-            text-align: center;
-            margin-bottom: 14px;
-        }
-        .main-title {
-            font-size: 18px;
-            font-weight: 900;
-            color: #00478F;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-        .period-title {
-            font-size: 9px;
+        /* Top Meta Summary Box */
+        .meta-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 8.5pt;
             font-weight: bold;
-            color: #334155;
-            margin-top: 3px;
+            color: #1e293b;
         }
-        .title-underline {
-            width: 50px;
-            height: 3px;
-            background-color: #FACC15;
-            margin: 5px auto 0 auto;
-            border-radius: 2px;
+        .meta-summary-table td {
+            padding: 2px 0;
         }
 
         /* Main Data Table */
         table.data-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 5px;
+            margin-bottom: 15px;
         }
         table.data-table th {
-            background-color: #00478F;
+            background-color: #003B65;
             color: #ffffff;
             font-weight: bold;
-            font-size: 8px;
-            padding: 7px 5px;
-            border: 1px solid #00366F;
+            font-size: 8pt;
+            padding: 7px 4px;
+            border: 1px solid #002D4E;
             text-align: center;
             vertical-align: middle;
-            line-height: 1.2;
         }
         table.data-table td {
-            padding: 6px 5px;
+            padding: 6px 4px;
             border: 1px solid #cbd5e1;
-            font-size: 8.5px;
+            font-size: 8pt;
             vertical-align: middle;
+            line-height: 1.25;
         }
         table.data-table tr:nth-child(even) {
             background-color: #f8fafc;
@@ -131,7 +115,7 @@
             display: inline-block;
             padding: 2px 8px;
             border-radius: 10px;
-            font-size: 8px;
+            font-size: 7.5pt;
             font-weight: bold;
             text-align: center;
         }
@@ -141,133 +125,213 @@
             border: 1px solid #BBF7D0;
         }
         .status-finished {
-            background-color: #F1F5F9;
-            color: #475569;
-            border: 1px solid #CBD5E1;
+            background-color: #E0E7FF;
+            color: #4338CA;
+            border: 1px solid #C7D2FE;
         }
 
-        /* Colored Numbers */
-        .text-green { color: #16A34A; font-weight: bold; }
-        .text-orange { color: #D97706; font-weight: bold; }
-        .text-red { color: #DC2626; font-weight: bold; }
+        .text-center { text-align: center; }
+        .text-red { color: #D93025; font-weight: bold; }
+
+        /* Bottom Section: Summary & Signature Table */
+        .bottom-section-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            page-break-inside: avoid;
+        }
+        .bottom-left-box {
+            width: 58%;
+            vertical-align: top;
+        }
+        .bottom-right-signature {
+            width: 38%;
+            vertical-align: top;
+            text-align: left;
+            padding-left: 20px;
+            font-size: 8.5pt;
+            line-height: 1.4;
+        }
+
+        /* Ringkasan Kehadiran Box */
+        .attendance-summary-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background-color: #ffffff;
+        }
+        .summary-card-title {
+            font-size: 8.5pt;
+            font-weight: 900;
+            color: #003B65;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .summary-stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .summary-stats-table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 2px 4px;
+            border-right: 1px solid #e2e8f0;
+        }
+        .summary-stats-table td:last-child {
+            border-right: none;
+        }
+        .stat-label {
+            font-size: 7.5pt;
+            font-weight: bold;
+            color: #64748b;
+            display: block;
+        }
+        .stat-val {
+            font-size: 14pt;
+            font-weight: 900;
+            color: #003B65;
+            display: block;
+            margin-top: 2px;
+        }
 
         /* Footer Section */
-        .footer-divider {
+        .page-footer-line {
             width: 100%;
             height: 1px;
-            background-color: #00478F;
-            margin-top: 20px;
-            margin-bottom: 8px;
+            background-color: #003B65;
+            margin-top: 15px;
+            margin-bottom: 6px;
         }
         .footer-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 8px;
+            font-size: 8pt;
             color: #475569;
-        }
-        .footer-table td {
-            vertical-align: middle;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Kop Surat PLN -->
+    <!-- 1. Header Kop Surat PLN -->
     <table class="header-table">
         <tr>
             <td class="header-left">
                 <table style="width: 100%;">
                     <tr>
                         @if(!empty($logoBase64))
-                            <td style="width: 55px; vertical-align: middle;">
-                                <img src="{{ $logoBase64 }}" alt="PLN Logo" style="height: 48px; width: auto;">
+                            <td style="width: 45px; vertical-align: middle;">
+                                <img src="{{ $logoBase64 }}" alt="PLN Logo" style="height: 42px; width: auto;">
+                            </td>
+                        @else
+                            <td style="width: 45px; vertical-align: middle; font-size: 18pt; font-weight: 900; color: #003B65;">
+                                ⚡ PLN
                             </td>
                         @endif
-                        <td style="vertical-align: middle; padding-left: 8px; border-left: 1.5px solid #cbd5e1;">
-                            <div class="company-title">PT PLN (Persero) UID S2JB</div>
-                            <div class="company-subtitle">Sistem Informasi Absensi Peserta Magang</div>
-                            <div class="company-address">Jl. Jenderal Sudirman No. 123, Palembang, Sumatera Selatan</div>
+                        <td style="vertical-align: middle; padding-left: 6px;">
+                            <div class="company-title">PLN</div>
+                            <div class="company-subtitle">PT PLN (Persero) UID S2JB</div>
                         </td>
                     </tr>
                 </table>
             </td>
+            <td class="header-center">
+                <div class="report-main-title">LAPORAN PESERTA MAGANG PLN</div>
+                <div class="report-sub-title">PT PLN (Persero) UID S2JB</div>
+            </td>
             <td class="header-right">
-                <table style="float: right; text-align: left; font-size: 8px;">
-                    <tr>
-                        <td style="padding-right: 5px;">📅 <strong>Tanggal Cetak</strong></td>
-                        <td>: {{ $printedDate }}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding-right: 5px;">🕒 <strong>Jam Cetak</strong></td>
-                        <td>: {{ $printedTime }}</td>
-                    </tr>
-                </table>
+                <div>Dicetak oleh: <strong>Admin</strong></div>
+                <div>Tanggal Cetak: <strong>{{ $printedDate }} {{ $printedTime }}</strong></div>
             </td>
         </tr>
     </table>
 
-    <div class="header-divider"></div>
+    <div class="header-line"></div>
 
-    <!-- Judul Laporan -->
-    <div class="title-section">
-        <div class="main-title">LAPORAN PESERTA MAGANG</div>
-        <div class="period-title">Periode Magang: {{ $periodeText }}</div>
-        <div class="title-underline"></div>
-    </div>
+    <!-- 2. Report Meta Info -->
+    <table class="meta-summary-table">
+        <tr>
+            <td style="width: 110px;">👥 Total Peserta</td>
+            <td style="width: 15px;">:</td>
+            <td><strong>{{ count($records) }} peserta</strong></td>
+        </tr>
+        <tr>
+            <td>📅 Periode</td>
+            <td>:</td>
+            <td><strong>{{ $periodeText }}</strong></td>
+        </tr>
+        <tr>
+            <td>💾 Dicetak</td>
+            <td>:</td>
+            <td><strong>{{ $printedDate }}, {{ $printedTime }}</strong></td>
+        </tr>
+    </table>
 
-    <!-- Tabel Rekap Data Peserta -->
+    <!-- 3. Tabel Data Peserta Magang -->
     <table class="data-table">
         <thead>
             <tr>
-                <th style="width: 4%;">No.</th>
-                <th style="width: 15%;">Nama</th>
-                <th style="width: 17%;">Instansi</th>
+                <th style="width: 4%;">No</th>
+                <th style="width: 16%;">Nama</th>
+                <th style="width: 18%;">Instansi</th>
                 <th style="width: 10%;">Divisi</th>
-                <th style="width: 13%;">Mentor</th>
-                <th style="width: 16%;">Periode Magang</th>
-                <th style="width: 6%;">Hadir<br>(Hari)</th>
-                <th style="width: 5%;">Izin<br>(Hari)</th>
-                <th style="width: 5%;">Sakit<br>(Hari)</th>
-                <th style="width: 5%;">Alpa<br>(Hari)</th>
-                <th style="width: 8%;">Status</th>
+                <th style="width: 14%;">Mentor</th>
+                <th style="width: 16%;">Periode</th>
+                <th style="width: 5%;">Hadir</th>
+                <th style="width: 5%;">Izin</th>
+                <th style="width: 5%;">Sakit</th>
+                <th style="width: 5%;">Alpa</th>
+                <th style="width: 7%;">Status</th>
             </tr>
         </thead>
         <tbody>
+            @php
+                $grandHadir = 0;
+                $grandIzin = 0;
+                $grandSakit = 0;
+                $grandAlpa = 0;
+            @endphp
             @forelse ($records as $index => $p)
                 @php
-                    $hadirCount = $p->attendances->whereIn('type', ['hadir', 'wfh'])->count();
-                    $izinCount = $p->leaveRequests->where('request_type', 'izin')->where('status', 'approved')->count();
-                    $sakitCount = $p->leaveRequests->where('request_type', 'sakit')->where('status', 'approved')->count();
-                    $alpaCount = $p->attendances->where('status', 'alpa')->count();
+                    $hadirCount = isset($p->hadir_count) ? $p->hadir_count : ($p->attendances ? $p->attendances->whereIn('type', ['hadir', 'wfh'])->count() : 0);
+                    $izinCount = isset($p->izin_count) ? $p->izin_count : ($p->leaveRequests ? $p->leaveRequests->where('request_type', 'izin')->count() : 0);
+                    $sakitCount = isset($p->sakit_count) ? $p->sakit_count : ($p->leaveRequests ? $p->leaveRequests->where('request_type', 'sakit')->count() : 0);
+                    $alpaCount = isset($p->alpa_count) ? $p->alpa_count : ($p->attendances ? $p->attendances->where('status', 'alpa')->count() : 0);
 
-                    $startFormatted = $p->start_date ? $p->start_date->translatedFormat('j F') : '-';
-                    $endFormatted = $p->end_date ? $p->end_date->translatedFormat('j F Y') : '-';
-                    $periodeDisplay = $startFormatted . ' - ' . $endFormatted;
+                    $grandHadir += $hadirCount;
+                    $grandIzin += $izinCount;
+                    $grandSakit += $sakitCount;
+                    $grandAlpa += $alpaCount;
 
-                    $isFinished = (strtolower($p->status) === 'finished') || ($p->end_date && now()->gte($p->end_date));
+                    $uniName = is_object($p->university) ? $p->university->name : (is_string($p->university) ? $p->university : '-');
+                    $divName = is_object($p->division) ? $p->division->name : (is_string($p->division) ? $p->division : '-');
+                    $mentorName = $p->mentor_name ?? '-';
+
+                    $periodeDisplay = $p->date_range ?? (($p->start_date ? date('j F', strtotime($p->start_date)) : '') . ' - ' . ($p->end_date ? date('j F Y', strtotime($p->end_date)) : ''));
+                    $isFinished = (strtolower($p->status) === 'finished');
                 @endphp
                 <tr>
-                    <td style="text-align: center; font-weight: bold;">{{ $index + 1 }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $index + 1 }}</td>
                     <td style="font-weight: bold;">{{ $p->name }}</td>
-                    <td>{{ $p->university->name ?? '-' }}</td>
-                    <td>{{ $p->division->name ?? '-' }}</td>
-                    <td>{{ $p->mentor_name ?? '-' }}</td>
-                    <td style="text-align: center;">{{ $periodeDisplay }}</td>
-                    <td style="text-align: center;" class="text-green">{{ $hadirCount }}</td>
-                    <td style="text-align: center;" class="text-orange">{{ $izinCount }}</td>
-                    <td style="text-align: center;" class="text-orange">{{ $sakitCount }}</td>
-                    <td style="text-align: center;" class="text-red">{{ $alpaCount }}</td>
-                    <td style="text-align: center;">
+                    <td>{{ $uniName }}</td>
+                    <td>{{ $divName }}</td>
+                    <td>{{ $mentorName }}</td>
+                    <td class="text-center">{{ $periodeDisplay }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $hadirCount }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $izinCount }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $sakitCount }}</td>
+                    <td class="text-center {{ $alpaCount > 0 ? 'text-red' : '' }}">{{ $alpaCount }}</td>
+                    <td class="text-center">
                         @if ($isFinished)
-                            <span class="status-badge status-finished">● Selesai</span>
+                            <span class="status-badge status-finished">Selesai</span>
                         @else
-                            <span class="status-badge status-active">● Aktif</span>
+                            <span class="status-badge status-active">Aktif</span>
                         @endif
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="11" style="text-align: center; padding: 20px; color: #94a3b8;">
+                    <td colSpan="11" class="text-center" style="padding: 15px; color: #94a3b8;">
                         Tidak ada data peserta magang yang ditemukan.
                     </td>
                 </tr>
@@ -275,23 +339,58 @@
         </tbody>
     </table>
 
-    <!-- Footer Document Footer -->
-    <div class="footer-divider"></div>
+    <!-- 4. Bottom Section: Ringkasan Kehadiran & Tanda Tangan -->
+    <table class="bottom-section-table">
+        <tr>
+            <td class="bottom-left-box">
+                <div class="attendance-summary-card">
+                    <div class="summary-card-title">RINGKASAN KEHADIRAN</div>
+                    <table class="summary-stats-table">
+                        <tr>
+                            <td style="width: 20%;">
+                                <span class="stat-label">👥 Total Peserta</span>
+                                <span class="stat-val">{{ count($records) }}</span>
+                            </td>
+                            <td style="width: 20%;">
+                                <span class="stat-label">✔ Total Hadir</span>
+                                <span class="stat-val">{{ $grandHadir }}</span>
+                            </td>
+                            <td style="width: 20%;">
+                                <span class="stat-label">📅 Total Izin</span>
+                                <span class="stat-val">{{ $grandIzin }}</span>
+                            </td>
+                            <td style="width: 20%;">
+                                <span class="stat-label">➕ Total Sakit</span>
+                                <span class="stat-val">{{ $grandSakit }}</span>
+                            </td>
+                            <td style="width: 20%;">
+                                <span class="stat-label">👤 Total Alpa</span>
+                                <span class="stat-val">{{ $grandAlpa }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+            <td class="bottom-right-signature">
+                <div>Palembang, {{ $printedDate }}</div>
+                <div style="margin-top: 2px;">Mengetahui,</div>
+                <div style="font-weight: bold; color: #003B65;">Pembimbing / Penanggung Jawab</div>
+                <div style="font-weight: bold;">PT PLN (Persero) UID S2JB</div>
 
+                <div style="margin-top: 35px;">( __________________________ )</div>
+                <div style="margin-top: 4px;">Nama : __________________________</div>
+                <div>NIP : __________________________</div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 5. Page Footer -->
+    <div class="page-footer-line"></div>
     <table class="footer-table">
         <tr>
-            <td style="width: 35%;">
-                👤 <strong>Dicetak oleh:</strong><br>
-                {{ $printedBy }}
-            </td>
-            <td style="width: 35%; text-align: center;">
-                📅 <strong>Tanggal Cetak:</strong><br>
-                {{ $printedDate }} {{ $printedTime }}
-            </td>
-            <td style="width: 30%; text-align: right;">
-                📄 <strong>Halaman:</strong><br>
-                1 / 1
-            </td>
+            <td style="width: 35%;">PT PLN (Persero) UID S2JB</td>
+            <td style="width: 30%; text-align: center;">Laporan Peserta Magang</td>
+            <td style="width: 35%; text-align: right;">Halaman 1 dari 1</td>
         </tr>
     </table>
 

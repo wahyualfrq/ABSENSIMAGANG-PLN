@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
 
     // Reports PDF & Excel
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::post('/reports/download', [ReportController::class, 'download'])->name('reports.download');
+    Route::match(['get', 'post'], '/reports/download', [ReportController::class, 'download'])->name('reports.download');
     Route::get('/reports/excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
 
     // Admin Only Master Data Routes
