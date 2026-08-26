@@ -35,6 +35,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::firstOrCreate(
+            ['email' => 'monitoring@pln.ac.id'],
+            [
+                'name' => 'Monitoring PLN',
+                'password' => Hash::make('password'),
+                'role' => 'monitoring',
+                'is_active' => true,
+            ]
+        );
+
         // 2. Seed System Settings
         $settings = [
             ['key' => 'work_start_time', 'value' => '08:00', 'label' => 'Jam Masuk Kerja'],
